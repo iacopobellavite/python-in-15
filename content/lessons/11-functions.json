@@ -1,0 +1,52 @@
+{
+  "id": "11-functions",
+  "title": "Functions",
+  "xp": 10,
+  "skill": "Write your own functions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A function is a named block of code you can run again and again. Create it with def, a name, brackets and a colon, then indent its body. It runs only when you call it by name: greet()",
+      "example": "def greet():\n    print('Hi!')\n\ngreet()\ngreet()"
+    },
+    {
+      "type": "predict",
+      "code": "def cheer():\n    print('Go!')\n\ncheer()\ncheer()\ncheer()",
+      "options": [
+        "Go!",
+        "Go!\nGo!\nGo!",
+        "Nothing"
+      ],
+      "answer": 1,
+      "hint": "Defining a function doesn't run it. Each call runs the body once."
+    },
+    {
+      "type": "predict",
+      "code": "def hello():\n    print('hello')\n\nprint('start')",
+      "options": [
+        "start",
+        "hello\nstart",
+        "hello"
+      ],
+      "answer": 0,
+      "hint": "Look for a line that calls hello(). Defining it is not enough."
+    },
+    {
+      "type": "fill",
+      "code": "____ welcome():\n    print('Welcome!')\n\nwelcome()",
+      "answer": "def",
+      "hint": "Every function starts with the same three-letter keyword."
+    },
+    {
+      "type": "write",
+      "prompt": "Define a function called banner that prints ***, then call it twice.",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert callable(banner), 'banner should be a function: def banner():'",
+        "expected": "***\n***"
+      },
+      "hint": "The body goes indented under the def line. The two calls go at the left edge, after the function."
+    }
+  ]
+}

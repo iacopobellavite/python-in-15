@@ -1,0 +1,50 @@
+{
+  "id": "15-project-report",
+  "title": "Project: the report",
+  "xp": 10,
+  "skill": "Finish a working program",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Last part: turn the averages into a report. A function can return text, and it can use if to choose what to return. One loop then prints a line per student. That's a real program.",
+      "example": "def label(avg):\n    if avg >= 6:\n        return 'pass'\n    return 'retry'\n\nprint(label(7.5))"
+    },
+    {
+      "type": "predict",
+      "code": "def label(avg):\n    if avg >= 6:\n        return 'pass'\n    return 'retry'\n\nprint(label(5), label(6))",
+      "options": [
+        "retry pass",
+        "retry retry",
+        "pass pass"
+      ],
+      "answer": 0,
+      "hint": "6 >= 6 is True. 5 >= 6 is False, so that call skips the if and reaches the last return."
+    },
+    {
+      "type": "write",
+      "prompt": "Write label(avg): return 'top' if avg is 9 or more, 'pass' if it is 6 or more, otherwise 'retry'.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert label(9.5) == 'top', \"label(9.5) should return 'top'\"\nassert label(9) == 'top', \"label(9) should return 'top'\"\nassert label(6) == 'pass', \"label(6) should return 'pass'\"\nassert label(5.9) == 'retry', \"label(5.9) should return 'retry'\""
+      },
+      "hint": "Check the highest band first with if, then elif, then else. Each branch returns its word."
+    },
+    {
+      "type": "fill",
+      "code": "for name, marks in grades.items():\n    print(name, label(____(marks)))",
+      "answer": "average",
+      "hint": "label() needs one number, not a list. Turn the marks into that number first."
+    },
+    {
+      "type": "write",
+      "prompt": "Finish the report: print each name, average and label, like: Ana 9.0 top",
+      "starter": "def average(nums):\n    return sum(nums) / len(nums)\n\ndef label(avg):\n    if avg >= 9:\n        return 'top'\n    elif avg >= 6:\n        return 'pass'\n    return 'retry'\n\ngrades = {'Ana': [8, 9, 10], 'Ben': [6, 7], 'Cy': [4, 5]}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana 9.0 top\nBen 6.5 pass\nCy 4.5 retry"
+      },
+      "hint": "One loop over grades.items(). Work out the average once, store it in a variable, then print the name, the average and its label."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "05-conditions",
+  "title": "Making decisions",
+  "xp": 10,
+  "skill": "Make decisions with if",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "if runs code only when a condition is true. End the if line with a colon, and indent the code under it by 4 spaces. Compare with == (equal), != (not equal), < and >.",
+      "example": "temp = 30\nif temp > 25:\n    print('Hot!')"
+    },
+    {
+      "type": "predict",
+      "code": "x = 3\nif x > 5:\n    print('big')\nprint('done')",
+      "options": [
+        "big",
+        "done",
+        "Nothing"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "predict",
+      "code": "print(4 == 4)",
+      "options": [
+        "True",
+        "4",
+        "False"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "concept",
+      "text": "else runs when the if condition is false. elif checks another condition in between. Python runs only the first branch that matches, then skips the rest.",
+      "example": "score = 70\nif score >= 90:\n    print('A')\nelif score >= 60:\n    print('Pass')\nelse:\n    print('Try again')"
+    },
+    {
+      "type": "fill",
+      "code": "pin = 1234\nif pin ____ 1234:\n    print('Unlocked')",
+      "answer": "=="
+    },
+    {
+      "type": "write",
+      "prompt": "If password is 'cat123', print Welcome. Otherwise, print Wrong password.",
+      "starter": "password = 'cat123'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Welcome"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Print Hot if temp is over 25, Cold if it is under 10, otherwise Nice.",
+      "starter": "temp = 15\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Nice"
+      }
+    }
+  ]
+}

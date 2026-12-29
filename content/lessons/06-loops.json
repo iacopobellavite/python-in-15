@@ -1,0 +1,61 @@
+{
+  "id": "06-loops",
+  "title": "Loops",
+  "xp": 10,
+  "skill": "Repeat with loops",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A for loop repeats code. range(3) gives 0, 1, 2. range(1, 4) gives 1, 2, 3: the last number is left out. The indented lines run once for each number, and i holds the current one.",
+      "example": "for i in range(3):\n    print(i)"
+    },
+    {
+      "type": "predict",
+      "code": "total = 0\nfor i in range(4):\n    total = total + 1\nprint(total)",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "predict",
+      "code": "x = 0\nfor i in range(1, 4):\n    x = x + i\nprint(x)",
+      "options": [
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "code": "for i in ____(5):\n    print('*')",
+      "answer": "range"
+    },
+    {
+      "type": "concept",
+      "text": "A while loop repeats as long as its condition is true. Change something inside the loop, or it will never stop. (If that happens, the app stops it after 3 seconds.)",
+      "example": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1"
+    },
+    {
+      "type": "write",
+      "prompt": "Print the numbers 1 to 5, one per line, with a for loop.",
+      "starter": "",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "1\n2\n3\n4\n5"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Countdown! Use a while loop to print 3, 2, 1 (one per line), then print Go!",
+      "starter": "n = 3\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "3\n2\n1\nGo!"
+      }
+    }
+  ]
+}

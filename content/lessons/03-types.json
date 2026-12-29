@@ -1,0 +1,62 @@
+{
+  "id": "03-types",
+  "title": "Numbers and text",
+  "xp": 10,
+  "skill": "Work with numbers and text",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Every value has a type. 7 is an int, a whole number. 2.5 is a float, a number with a decimal point. 'hi' is a str, a piece of text. The type decides what + does: 7 + 3 is 10, but '7' + '3' is '73'.",
+      "example": "print(type(2.5))"
+    },
+    {
+      "type": "predict",
+      "code": "print('5' + '5')",
+      "options": [
+        "10",
+        "55",
+        "5 5"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "predict",
+      "code": "print(10 / 4)",
+      "options": [
+        "2",
+        "2.5",
+        "2.0"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "concept",
+      "text": "To mix text and numbers, convert first. int('8') turns the text '8' into the number 8. str(8) turns the number 8 into the text '8'. Now + does what you mean.",
+      "example": "age = 30\nprint('Age: ' + str(age))"
+    },
+    {
+      "type": "fill",
+      "code": "n = ____('8')\nprint(n + 2)",
+      "answer": "int"
+    },
+    {
+      "type": "write",
+      "prompt": "age is text. Make a number next_year that is age plus 1, then print it.",
+      "starter": "age = '12'\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('next_year') == 13, 'next_year should be the number 13'",
+        "expected": "13"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Print Score: 99 by joining 'Score: ' and str(score) with +.",
+      "starter": "score = 99\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Score: 99"
+      }
+    }
+  ]
+}

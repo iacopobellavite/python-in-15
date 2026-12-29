@@ -1,0 +1,42 @@
+[
+  {
+    "title": "First steps",
+    "lessons": [
+      "01-print",
+      "02-variables",
+      "03-types",
+      "04-strings"
+    ]
+  },
+  {
+    "title": "Decisions and loops",
+    "lessons": [
+      "05-conditions",
+      "06-loops",
+      "07-lists",
+      "08-lists-2"
+    ]
+  },
+  {
+    "title": "Dictionaries",
+    "lessons": [
+      "09-dictionaries",
+      "10-dictionary-loops"
+    ]
+  },
+  {
+    "title": "Functions",
+    "lessons": [
+      "11-functions",
+      "12-parameters",
+      "13-return-values"
+    ]
+  },
+  {
+    "title": "Final project",
+    "lessons": [
+      "14-project-grades",
+      "15-project-report"
+    ]
+  }
+]

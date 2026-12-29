@@ -1,0 +1,61 @@
+{
+  "id": "04-strings",
+  "title": "Playing with text",
+  "xp": 10,
+  "skill": "Change and join text",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Text in Python is a string. + joins two strings. * repeats a string. len() counts its characters, and spaces count too.",
+      "example": "print('Py' + 'thon')\nprint(len('hi you'))"
+    },
+    {
+      "type": "predict",
+      "code": "print('ha' * 3)",
+      "options": [
+        "ha3",
+        "hahaha",
+        "ha ha ha"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "predict",
+      "code": "print(len('cat dog'))",
+      "options": [
+        "6",
+        "7",
+        "2"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "concept",
+      "text": "An f-string drops values into text. Put f before the opening quote, then write a variable name inside curly braces. Python replaces it with the value.",
+      "example": "name = 'Ada'\nprint(f'Hi {name}!')"
+    },
+    {
+      "type": "fill",
+      "code": "pet = 'Rex'\nprint(____'Good dog, {pet}!')",
+      "answer": "f"
+    },
+    {
+      "type": "write",
+      "prompt": "Use an f-string to print: Mia is 9",
+      "starter": "name = 'Mia'\nage = 9\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Mia is 9"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Print a line of 20 dashes (-). Don't type them all: use *.",
+      "starter": "",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "--------------------"
+      }
+    }
+  ]
+}

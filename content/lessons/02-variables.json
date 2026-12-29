@@ -1,0 +1,46 @@
+{
+  "id": "02-variables",
+  "title": "Variables",
+  "xp": 10,
+  "skill": "Store values in variables",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A variable is a name that stores a value. Write the name, then =, then the value. Later, use the name and Python uses the value.",
+      "example": "age = 25\nprint(age)"
+    },
+    {
+      "type": "predict",
+      "code": "x = 4\nx = 9\nprint(x)",
+      "options": [
+        "4",
+        "9",
+        "4 9"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "code": "city = 'Paris'\nprint(____)",
+      "answer": "city"
+    },
+    {
+      "type": "write",
+      "prompt": "Make a variable x equal to 7.",
+      "starter": "x = \n",
+      "check": {
+        "kind": "tests",
+        "tests": "assert x == 7, 'x should be 7'"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Make a variable name with your name in quotes, then print it.",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert isinstance(globals().get('name'), str) and name, 'Make a variable called name with text in quotes'"
+      }
+    }
+  ]
+}

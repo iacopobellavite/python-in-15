@@ -1,0 +1,55 @@
+{
+  "id": "10-dictionary-loops",
+  "title": "Looping over dictionaries",
+  "xp": 10,
+  "skill": "Loop over a dictionary",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A for loop over a dictionary gives you its keys. Add .items() to get each key and its value together: for name, score in scores.items():",
+      "example": "scores = {'Ana': 9, 'Ben': 7}\nfor name, score in scores.items():\n    print(name, score)"
+    },
+    {
+      "type": "predict",
+      "code": "pets = {'cat': 2, 'dog': 1}\nfor p in pets:\n    print(p)",
+      "options": [
+        "cat\ndog",
+        "2\n1",
+        "cat 2\ndog 1"
+      ],
+      "answer": 0,
+      "hint": "Looping over a dictionary directly gives you only the keys."
+    },
+    {
+      "type": "write",
+      "prompt": "Print each fruit and its count, one per line, like: apple 3",
+      "starter": "basket = {'apple': 3, 'kiwi': 5}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "apple 3\nkiwi 5"
+      },
+      "hint": "Loop over basket.items() with two names, one for the fruit and one for the count. print() with a comma puts a space between values."
+    },
+    {
+      "type": "concept",
+      "text": "Inside the loop you can do anything you already know: add values to a total, or use if to pick only some pairs.",
+      "example": "hours = {'Mon': 2, 'Tue': 3}\ntotal = 0\nfor day, h in hours.items():\n    total = total + h\nprint(total)"
+    },
+    {
+      "type": "fill",
+      "code": "ages = {'Ana': 31}\nfor name, age in ages.____():\n    print(name, age)",
+      "answer": "items",
+      "hint": "This method hands the loop each key together with its value."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the name of everyone who scored 8 or more, one per line.",
+      "starter": "scores = {'Ana': 9, 'Ben': 6, 'Cy': 8}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana\nCy"
+      },
+      "hint": "Loop with .items(). Inside the loop, an if with >= decides whether to print the name."
+    }
+  ]
+}

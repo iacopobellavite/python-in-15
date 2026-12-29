@@ -1,0 +1,57 @@
+{
+  "id": "12-parameters",
+  "title": "Parameters",
+  "xp": 10,
+  "skill": "Pass values into functions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Parameters let a function take values. Put names inside the brackets of def. When you call the function, the value you pass fills that name.",
+      "example": "def greet(name):\n    print('Hi ' + name)\n\ngreet('Ana')\ngreet('Ben')"
+    },
+    {
+      "type": "predict",
+      "code": "def double(n):\n    print(n * 2)\n\ndouble(5)",
+      "options": [
+        "5",
+        "10",
+        "n * 2"
+      ],
+      "answer": 1,
+      "hint": "The 5 goes into n, then the body runs with n set to 5."
+    },
+    {
+      "type": "fill",
+      "code": "def welcome(____):\n    print('Welcome, ' + name)\n\nwelcome('Zoe')",
+      "answer": "name",
+      "hint": "The body uses a name. That name has to be listed in the brackets of def."
+    },
+    {
+      "type": "concept",
+      "text": "A function can take several parameters, separated by commas. Values are matched by position: the first value goes to the first parameter, the second to the second.",
+      "example": "def intro(name, age):\n    print(name, 'is', age)\n\nintro('Ana', 31)"
+    },
+    {
+      "type": "predict",
+      "code": "def minus(a, b):\n    print(a - b)\n\nminus(10, 4)",
+      "options": [
+        "6",
+        "-6",
+        "14"
+      ],
+      "answer": 0,
+      "hint": "Order matters: 10 goes into a and 4 goes into b."
+    },
+    {
+      "type": "write",
+      "prompt": "Define area(w, h) that prints w times h. Then call area(3, 4).",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "import io, contextlib\n_buf = io.StringIO()\nwith contextlib.redirect_stdout(_buf):\n    area(5, 2)\nassert _buf.getvalue().strip() == '10', 'area(5, 2) should print 10: use w and h inside the function'",
+        "expected": "12"
+      },
+      "hint": "Two names in the brackets of def, separated by a comma. The body multiplies them with * inside print()."
+    }
+  ]
+}

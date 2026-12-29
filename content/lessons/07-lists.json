@@ -1,0 +1,63 @@
+{
+  "id": "07-lists",
+  "title": "Lists",
+  "xp": 10,
+  "skill": "Keep items in a list",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A list keeps many values in order, inside square brackets. Get an item by its position, and positions start at 0: fruits[0] is the first item. len() tells you how many items there are.",
+      "example": "fruits = ['apple', 'pear', 'fig']\nprint(fruits[0])"
+    },
+    {
+      "type": "predict",
+      "code": "colors = ['red', 'green', 'blue']\nprint(colors[1])",
+      "options": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "concept",
+      "text": ".append() adds an item to the end of a list. A for loop can walk through a list, one item at a time.",
+      "example": "pets = ['cat']\npets.append('dog')\nfor p in pets:\n    print(p)"
+    },
+    {
+      "type": "predict",
+      "code": "nums = [4, 8]\nnums.append(15)\nprint(len(nums))",
+      "options": [
+        "2",
+        "3",
+        "15"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "code": "songs = ['A', 'B']\nsongs.____('C')\nprint(songs)",
+      "answer": "append"
+    },
+    {
+      "type": "write",
+      "prompt": "Make a list nums with 3, 5 and 9, then print how many items it has.",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('nums') == [3, 5, 9], 'Make a list called nums: [3, 5, 9]'",
+        "expected": "3"
+      }
+    },
+    {
+      "type": "write",
+      "prompt": "Add up scores with a for loop, then print total.",
+      "starter": "scores = [7, 10, 4]\ntotal = 0\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert total == 21, 'total should be 21'",
+        "expected": "21"
+      }
+    }
+  ]
+}

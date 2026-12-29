@@ -1,0 +1,57 @@
+{
+  "id": "09-dictionaries",
+  "title": "Dictionaries",
+  "xp": 10,
+  "skill": "Look things up in a dictionary",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A dictionary stores pairs: a key and its value, inside curly braces. Look up a value with its key in square brackets, like ages['Ana']. It works like a contact list: find the name, get the number.",
+      "example": "ages = {'Ana': 31, 'Ben': 27}\nprint(ages['Ana'])"
+    },
+    {
+      "type": "predict",
+      "code": "phone = {'mom': '555-1234', 'dad': '555-9876'}\nprint(phone['dad'])",
+      "options": [
+        "555-1234",
+        "555-9876",
+        "dad"
+      ],
+      "answer": 1,
+      "hint": "The key in square brackets picks the value paired with it."
+    },
+    {
+      "type": "concept",
+      "text": "Add or change a pair by assigning to a key: stock['pear'] = 5. If the key is already there, its value is replaced. If not, a new pair is added. len() counts the pairs.",
+      "example": "stock = {'apple': 3}\nstock['pear'] = 5\nstock['apple'] = 10\nprint(stock)"
+    },
+    {
+      "type": "fill",
+      "code": "capitals = {'France': 'Paris'}\nprint(capitals[____])",
+      "answer": "'France'",
+      "hint": "Look up with the key, written as text, in quotes."
+    },
+    {
+      "type": "predict",
+      "code": "stock = {'apple': 3}\nstock['apple'] = 7\nprint(len(stock))",
+      "options": [
+        "1",
+        "2",
+        "7"
+      ],
+      "answer": 0,
+      "hint": "Assigning to a key that already exists replaces its value. It doesn't add a new pair."
+    },
+    {
+      "type": "write",
+      "prompt": "Make a dictionary prices with 'tea': 3 and 'cake': 5, then print the price of cake.",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert prices == {'tea': 3, 'cake': 5}, \"prices should be {'tea': 3, 'cake': 5}\"",
+        "expected": "5"
+      },
+      "hint": "Curly braces hold the pairs, written key: value and separated by commas. Then look up the cake key inside print()."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "08-lists-2",
+  "title": "More with lists",
+  "xp": 10,
+  "skill": "Search and slice lists",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "in checks whether a value is in a list and gives True or False. sum() adds up all the numbers in a list, and max() finds the biggest one.",
+      "example": "cart = ['milk', 'eggs']\nprint('eggs' in cart)\nprint(sum([3, 4, 5]))"
+    },
+    {
+      "type": "predict",
+      "code": "nums = [2, 9, 4]\nprint(max(nums))",
+      "options": [
+        "2",
+        "9",
+        "4",
+        "15"
+      ],
+      "answer": 1,
+      "hint": "max() looks through the whole list and gives back the largest number."
+    },
+    {
+      "type": "fill",
+      "code": "guests = ['Ana', 'Ben']\nif 'Ben' ____ guests:\n    print('Ben is coming')",
+      "answer": "in",
+      "hint": "One short word checks whether a value is somewhere in a list."
+    },
+    {
+      "type": "concept",
+      "text": "Slicing takes a piece of a list. items[1:3] starts at position 1 and stops just before position 3. Leave a number out to go from the start or to the end: items[:2] is the first two items.",
+      "example": "letters = ['a', 'b', 'c', 'd']\nprint(letters[1:3])\nprint(letters[:2])"
+    },
+    {
+      "type": "predict",
+      "code": "days = ['Mon', 'Tue', 'Wed', 'Thu']\nprint(days[2:])",
+      "options": [
+        "['Wed', 'Thu']",
+        "['Tue', 'Wed', 'Thu']",
+        "['Mon', 'Tue']"
+      ],
+      "answer": 0,
+      "hint": "Positions start at 0. [2:] starts at position 2 and runs to the end."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the total of prices, using sum().",
+      "starter": "prices = [4, 12, 9]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "25"
+      },
+      "hint": "sum() takes the whole list and adds every number in it. Put the result inside print()."
+    }
+  ]
+}

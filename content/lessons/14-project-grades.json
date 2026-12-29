@@ -1,0 +1,50 @@
+{
+  "id": "14-project-grades",
+  "title": "Project: grade book",
+  "xp": 10,
+  "skill": "Combine lists, dictionaries and functions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Project time: a small grade book, built over two lessons. Here you store marks and work out averages, using a dictionary, lists and a function together. Nothing new, just the pieces you know.",
+      "example": "grades = {'Ana': [8, 9], 'Ben': [6, 7]}\nprint(grades['Ben'])"
+    },
+    {
+      "type": "predict",
+      "code": "grades = {'Ana': [8, 9], 'Ben': [6, 7]}\nprint(grades['Ana'][1])",
+      "options": [
+        "8",
+        "9",
+        "[8, 9]"
+      ],
+      "answer": 1,
+      "hint": "grades['Ana'] gives the list [8, 9]. Then [1] picks position 1 of that list."
+    },
+    {
+      "type": "write",
+      "prompt": "Write average(nums) that returns the average of a list of numbers.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert average([8, 9, 10]) == 9, 'average([8, 9, 10]) should return 9'\nassert average([6, 7]) == 6.5, 'average([6, 7]) should return 6.5'"
+      },
+      "hint": "sum() adds up a list and len() counts it. Divide one by the other, and return the result."
+    },
+    {
+      "type": "fill",
+      "code": "for name, marks in grades.items():\n    print(name, ____(marks))",
+      "answer": "average",
+      "hint": "Use the function you just wrote: it takes a list and gives back its average."
+    },
+    {
+      "type": "write",
+      "prompt": "Print each student's name and average, one per line.",
+      "starter": "def average(nums):\n    return sum(nums) / len(nums)\n\ngrades = {'Ana': [8, 9, 10], 'Ben': [6, 7]}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana 9.0\nBen 6.5"
+      },
+      "hint": "Loop over grades.items(): each name comes with its list of marks. Pass the marks to average() inside print()."
+    }
+  ]
+}

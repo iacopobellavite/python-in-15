@@ -1,0 +1,47 @@
+{
+  "id": "01-print",
+  "title": "Your first print",
+  "xp": 10,
+  "skill": "Print text",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "print() shows something on the screen. Put what you want to show inside the parentheses. Text goes between quotes, so Python knows it's text and not code.",
+      "example": "print('Hello!')"
+    },
+    {
+      "type": "predict",
+      "code": "print('Hi there')",
+      "options": [
+        "Hi there",
+        "'Hi there'",
+        "print Hi there"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "predict",
+      "code": "print(2 + 3)",
+      "options": [
+        "2 + 3",
+        "5",
+        "23"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "code": "____('hello')",
+      "answer": "print"
+    },
+    {
+      "type": "write",
+      "prompt": "Print the text: I am learning Python",
+      "starter": "",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "I am learning Python"
+      }
+    }
+  ]
+}
