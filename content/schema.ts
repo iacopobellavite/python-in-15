@@ -90,6 +90,12 @@ export const chaptersSchema = z
   .array(z.object({ title: z.string().min(1), lessons: z.array(z.string()).min(1) }))
   .min(1);
 
+/** Update notes for people already using the app, newest first. The id is permanent. */
+export const newsSchema = z
+  .array(z.object({ id: z.string().min(1), title: z.string().min(1), text: z.string().min(1) }))
+  .min(1);
+
+export type News = z.infer<typeof newsSchema>[number];
 export type Chapter = z.infer<typeof chaptersSchema>[number];
 export type ConceptStep = z.infer<typeof conceptStep>;
 export type PredictStep = z.infer<typeof predictStep>;

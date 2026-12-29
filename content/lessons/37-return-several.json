@@ -1,0 +1,61 @@
+{
+  "id": "37-return-several",
+  "title": "Return several values",
+  "xp": 10,
+  "skill": "Get more than one result",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A function can return more than one value, separated by commas. When you call it, put the same number of variables on the left to catch them all.",
+      "example": "def split_bill(total, people):\n    each = total // people\n    rest = total % people\n    return each, rest\n\na, b = split_bill(50, 4)\nprint(a, b)"
+    },
+    {
+      "type": "predict",
+      "code": "def ends(items):\n    return items[0], items[-1]\n\nx, y = ends([4, 7, 9])\nprint(y)",
+      "options": [
+        "9",
+        "4",
+        "7"
+      ],
+      "answer": 0,
+      "hint": "The first value goes to x and the second to y. Which item is at position -1?"
+    },
+    {
+      "type": "predict",
+      "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+      "options": [
+        "1 2",
+        "2 2",
+        "2 1"
+      ],
+      "answer": 2,
+      "hint": "Python works out the whole right side first, then fills in the names on the left."
+    },
+    {
+      "type": "fill",
+      "code": "def low_high(nums):\n    return min(nums), ____(nums)\n\nprint(low_high([3, 9, 5]))",
+      "answer": "max",
+      "hint": "The second value is the biggest number in the list."
+    },
+    {
+      "type": "write",
+      "prompt": "Define stats(nums) that returns the total and the average, in that order.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert tuple(stats([2, 4, 6])) == (12, 4), 'stats([2, 4, 6]) should return 12 and 4'\nassert tuple(stats([5])) == (5, 5), 'stats([5]) should return 5 and 5'"
+      },
+      "hint": "sum() gives the total. Divide it by len() for the average. Return both with a comma between them."
+    },
+    {
+      "type": "write",
+      "prompt": "Use to_time to print 135 minutes as 2 h 15 min.",
+      "starter": "def to_time(minutes):\n    return minutes // 60, minutes % 60\n\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "2 h 15 min"
+      },
+      "hint": "Catch the two results in two variables, then put them in an f-string."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
-import { chapters, getLesson } from "@/content";
+import { chapters, getLesson, news } from "@/content";
 import PathMap from "@/components/PathMap";
 import TabBar from "@/components/TabBar";
+import UpdateNotice from "@/components/UpdateNotice";
 
 export default function Home() {
   const data = chapters.map((c) => ({
@@ -12,7 +13,8 @@ export default function Home() {
   }));
   return (
     <>
-      <PathMap chapters={data} />
+      <PathMap chapters={data} news={news[0]} />
+      <UpdateNotice />
       <TabBar />
     </>
   );

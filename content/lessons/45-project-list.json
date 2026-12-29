@@ -1,0 +1,50 @@
+{
+  "id": "45-project-list",
+  "title": "Project: shopping list",
+  "xp": 10,
+  "skill": "Manage a list of things to buy",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Next project: a shopping list that keeps itself tidy. It's a dictionary, with each thing and how many you need. First, add things without losing what's already there.",
+      "example": "shopping = {'milk': 1}\nshopping['milk'] = shopping.get('milk', 0) + 2\nprint(shopping)"
+    },
+    {
+      "type": "predict",
+      "code": "shopping = {}\nfor thing in ['egg', 'milk', 'egg']:\n    shopping[thing] = shopping.get(thing, 0) + 1\nprint(shopping)",
+      "options": [
+        "{'egg': 1, 'milk': 1}",
+        "{'egg': 2, 'milk': 1}",
+        "['egg', 'milk']"
+      ],
+      "answer": 1,
+      "hint": "Each thing appears once in a dictionary. Its number goes up every time it comes back."
+    },
+    {
+      "type": "write",
+      "prompt": "Write add(shopping, thing, n=1) that adds n of a thing to the dictionary. If it's already there, the numbers add up.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "_s = {'milk': 1}\nadd(_s, 'milk', 2)\nadd(_s, 'eggs')\nassert _s == {'milk': 3, 'eggs': 1}, 'After adding 2 milk and 1 eggs to 1 milk, there should be 3 milk and 1 eggs'"
+      },
+      "hint": "Use get() with 0 for the old number, then add n. The dictionary changes itself, so there's nothing to return."
+    },
+    {
+      "type": "fill",
+      "code": "shopping = {'milk': 3}\nif 'milk' ____ shopping:\n    del shopping['milk']\nprint(shopping)",
+      "answer": "in",
+      "hint": "Check that the key is there before you delete it."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the list in alphabetical order, like: 2 x bread",
+      "starter": "shopping = {'milk': 3, 'bread': 2, 'eggs': 12}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "2 x bread\n12 x eggs\n3 x milk"
+      },
+      "hint": "Loop over the sorted keys. An f-string puts the number, an x and the name together."
+    }
+  ]
+}

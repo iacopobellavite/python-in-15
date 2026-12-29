@@ -1,0 +1,66 @@
+{
+  "id": "26-change-lists",
+  "title": "Change a list",
+  "xp": 10,
+  "skill": "Edit and sort a list",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Replace an item by its position: names[0] = 'Zoe'. remove() takes out the first item with that value. insert(0, x) puts x at the start.",
+      "example": "names = ['Ana', 'Ben']\nnames[0] = 'Zoe'\nnames.remove('Ben')\nprint(names)"
+    },
+    {
+      "type": "predict",
+      "code": "nums = [5, 6, 7]\nnums[1] = 0\nprint(nums)",
+      "options": [
+        "[0, 6, 7]",
+        "[5, 0, 7]",
+        "[5, 6, 0]"
+      ],
+      "answer": 1,
+      "hint": "Positions start at 0, so position 1 is the second item."
+    },
+    {
+      "type": "concept",
+      "text": "sort() puts the list in order: numbers from small to big, text from A to Z. It changes the list itself. sort(reverse=True) goes the other way.",
+      "example": "ages = [31, 8, 25]\nages.sort()\nprint(ages)\nages.sort(reverse=True)\nprint(ages)"
+    },
+    {
+      "type": "fill",
+      "code": "prices = [9, 3, 7]\nprices.____()\nprint(prices[0])  # the cheapest: 3",
+      "answer": "sort",
+      "hint": "Once the list is in order, the smallest number comes first."
+    },
+    {
+      "type": "predict",
+      "code": "todo = ['cook', 'read', 'cook']\ntodo.remove('cook')\nprint(todo)",
+      "options": [
+        "['read', 'cook']",
+        "['read']",
+        "['cook', 'read']"
+      ],
+      "answer": 0,
+      "hint": "remove() takes out only the first match it finds."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the three highest scores, from highest to lowest, as a list.",
+      "starter": "scores = [40, 95, 60, 88, 72]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "[95, 88, 72]"
+      },
+      "hint": "Sort from big to small, then take a slice with the first three items."
+    },
+    {
+      "type": "write",
+      "prompt": "This should print [1, 2, 3], but it prints None. Fix it.",
+      "starter": "nums = [3, 1, 2]\nnums = nums.sort()\nprint(nums)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "[1, 2, 3]"
+      },
+      "hint": "sort() changes the list itself and gives nothing back. What happens when you store that nothing in nums?"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "34-nested-loops",
+  "title": "Loops inside loops",
+  "xp": 10,
+  "skill": "Use a loop inside a loop",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A loop can live inside another loop. For each round of the outer loop, the inner loop runs from start to finish.",
+      "example": "for size in ['S', 'M']:\n    for colour in ['red', 'blue']:\n        print(size, colour)"
+    },
+    {
+      "type": "predict",
+      "code": "n = 0\nfor i in range(3):\n    for j in range(2):\n        n = n + 1\nprint(n)",
+      "options": [
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 1,
+      "hint": "The inner loop runs twice for each of the 3 outer rounds."
+    },
+    {
+      "type": "predict",
+      "code": "for a in [1, 2]:\n    for b in [10, 20]:\n        print(a * b)",
+      "options": [
+        "10\n40",
+        "10\n20\n20\n40",
+        "10\n20"
+      ],
+      "answer": 1,
+      "hint": "Keep a at 1 while b takes all its values. Then a becomes 2 and b starts again."
+    },
+    {
+      "type": "fill",
+      "code": "shop = {'fruit': ['fig', 'kiwi'], 'bread': ['roll']}\nfor kind, items in shop.items():\n    for item in ____:\n        print(kind, item)",
+      "answer": "items",
+      "hint": "The inner loop goes through the list that belongs to the current kind."
+    },
+    {
+      "type": "write",
+      "prompt": "Print every pair of a player from home and one from away, like: Ana - Zoe",
+      "starter": "home = ['Ana', 'Ben']\naway = ['Zoe', 'Yan']\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana - Zoe\nAna - Yan\nBen - Zoe\nBen - Yan"
+      },
+      "hint": "The outer loop goes through home, the inner one through away. An f-string makes the line."
+    },
+    {
+      "type": "write",
+      "prompt": "Draw a triangle with 1, 2, 3 and 4 stars, one row per line.",
+      "starter": "",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "*\n**\n***\n****"
+      },
+      "hint": "You only need one loop here: * repeats text. Which numbers should range() give?"
+    }
+  ]
+}

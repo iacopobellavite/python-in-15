@@ -1,0 +1,66 @@
+{
+  "id": "16-print-more",
+  "title": "Printing more",
+  "xp": 10,
+  "skill": "Print several things",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Each print() writes its own line. To put several things on one line, separate them with commas inside one print(). Python adds a space between them.",
+      "example": "print('Cats:', 3)\nprint('Dogs:', 2)"
+    },
+    {
+      "type": "predict",
+      "code": "print('Total', 4 + 1)",
+      "options": [
+        "Total 4 + 1",
+        "Total 5",
+        "Total5"
+      ],
+      "answer": 1,
+      "hint": "Python does the sum first. The comma then puts a space between the two things."
+    },
+    {
+      "type": "concept",
+      "text": "A # starts a comment: a note for people. Python skips everything after it on that line. Comments help you remember what your code is for.",
+      "example": "# say hello\nprint('Hello')"
+    },
+    {
+      "type": "predict",
+      "code": "# print('one')\nprint('two')",
+      "options": [
+        "two",
+        "one two",
+        "one"
+      ],
+      "answer": 0,
+      "hint": "Python ignores a line that starts with #, even if it looks like code."
+    },
+    {
+      "type": "fill",
+      "code": "# prints: Age 30\nprint('Age'____ 30)",
+      "answer": ",",
+      "hint": "Two things inside one print() need a separator between them."
+    },
+    {
+      "type": "write",
+      "prompt": "Print two lines: Hello on the first, Bye on the second.",
+      "starter": "",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Hello\nBye"
+      },
+      "hint": "Each print() makes its own line, so you need two of them. Text goes between quotes."
+    },
+    {
+      "type": "write",
+      "prompt": "This should print Lives 3, but it's broken. Fix it.",
+      "starter": "print('Lives' 3)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Lives 3"
+      },
+      "hint": "Look between the text and the number. What separates two things inside print()?"
+    }
+  ]
+}

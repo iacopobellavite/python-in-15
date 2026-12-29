@@ -117,10 +117,10 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="h-2.5 flex-1 overflow-hidden rounded-full bg-line"
+      className="relative h-2.5 min-h-2.5 flex-1 overflow-hidden rounded-full bg-line"
     >
       <div
-        className="h-full rounded-full bg-green-ink transition-[width] duration-500 ease-enter"
+        className="absolute inset-y-0 left-0 rounded-full bg-green-ink transition-[width] duration-500 ease-enter"
         style={{ width: `${pct}%` }}
       />
     </div>

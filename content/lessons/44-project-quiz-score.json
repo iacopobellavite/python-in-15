@@ -1,0 +1,50 @@
+{
+  "id": "44-project-quiz-score",
+  "title": "Project: the score",
+  "xp": 10,
+  "skill": "Score a quiz",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Now the score. The player's answers are in a list, in the same order as the questions. range(len(questions)) gives you every position, so you can look at both lists at once.",
+      "example": "names = ['Ana', 'Ben']\nages = [31, 27]\nfor i in range(len(names)):\n    print(names[i], ages[i])"
+    },
+    {
+      "type": "predict",
+      "code": "right = ['4', 'rome']\ngiven = ['4', 'milan']\nscore = 0\nfor i in range(len(right)):\n    if given[i] == right[i]:\n        score += 1\nprint(score)",
+      "options": [
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 0,
+      "hint": "Compare the two lists position by position, and count the matches."
+    },
+    {
+      "type": "fill",
+      "code": "right = ['a', 'b', 'c']\nfor i in range(____(right)):\n    print(i, right[i])",
+      "answer": "len",
+      "hint": "range() needs to know how many items there are."
+    },
+    {
+      "type": "write",
+      "prompt": "Write score(right, given) that returns how many answers match.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert score(['4', 'rome'], ['4', 'rome']) == 2, 'Two right answers should score 2'\nassert score(['4', 'rome', 'blue'], ['5', 'rome', 'red']) == 1, 'One right answer should score 1'"
+      },
+      "hint": "Loop over the positions, compare the two lists at each one, and count. Return the count after the loop."
+    },
+    {
+      "type": "write",
+      "prompt": "Write message(points, total): return Perfect! if all are right, Good if at least half are, otherwise Try again.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert message(4, 4) == 'Perfect!', 'message(4, 4) should return Perfect!'\nassert message(2, 4) == 'Good', 'message(2, 4) should return Good'\nassert message(1, 4) == 'Try again', 'message(1, 4) should return Try again'"
+      },
+      "hint": "Check the best case first. Half of total is total / 2."
+    }
+  ]
+}

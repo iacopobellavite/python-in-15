@@ -1,0 +1,66 @@
+{
+  "id": "24-loop-text",
+  "title": "Loop through text",
+  "xp": 10,
+  "skill": "Go through text letter by letter",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A for loop can walk through a string, one character at a time. The variable holds the current character.",
+      "example": "for letter in 'cat':\n    print(letter)"
+    },
+    {
+      "type": "predict",
+      "code": "out = ''\nfor c in 'abc':\n    out = c + out\nprint(out)",
+      "options": [
+        "abc",
+        "cba",
+        "c"
+      ],
+      "answer": 1,
+      "hint": "Each new letter goes in front of what's already there. Follow out step by step."
+    },
+    {
+      "type": "concept",
+      "text": "To count something, start at 0 before the loop and add 1 each time you find it. This pattern, a counter plus an if, is one you'll use all the time.",
+      "example": "count = 0\nfor letter in 'banana':\n    if letter == 'a':\n        count = count + 1\nprint(count)"
+    },
+    {
+      "type": "fill",
+      "code": "count = 0\nfor letter in 'hello':\n    if letter == 'l':\n        count = count + ____\nprint(count)",
+      "answer": "1",
+      "hint": "Each time you find the letter, the counter goes up by one."
+    },
+    {
+      "type": "predict",
+      "code": "n = 0\nfor c in 'a-b-c':\n    if c != '-':\n        n = n + 1\nprint(n)",
+      "options": [
+        "5",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "hint": "The counter goes up only for characters that are not a dash."
+    },
+    {
+      "type": "write",
+      "prompt": "Count how many times 's' appears in word, then print the number.",
+      "starter": "word = 'mississippi'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "4"
+      },
+      "hint": "Start a counter at 0, loop through word, and add 1 when the letter is 's'."
+    },
+    {
+      "type": "write",
+      "prompt": "Print code without the dashes, on one line. Build the new text in a loop.",
+      "starter": "code = '12-34-56'\nclean = ''\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "123456"
+      },
+      "hint": "Go through code letter by letter. If it isn't a dash, add it to the end of clean."
+    }
+  ]
+}

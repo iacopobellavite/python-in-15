@@ -1,0 +1,56 @@
+{
+  "id": "28-dict-safe",
+  "title": "Look up safely",
+  "xp": 10,
+  "skill": "Avoid missing keys",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Asking for a key that isn't there stops your program with a KeyError. Check first with in: it looks at the keys, not at the values.",
+      "example": "ages = {'Ana': 31}\nif 'Ben' in ages:\n    print(ages['Ben'])\nelse:\n    print('No Ben')"
+    },
+    {
+      "type": "predict",
+      "code": "ages = {'Ana': 31, 'Ben': 27}\nprint(31 in ages)",
+      "options": [
+        "True",
+        "Ana",
+        "False"
+      ],
+      "answer": 2,
+      "hint": "in looks through the keys only. Is 31 a key or a value?"
+    },
+    {
+      "type": "concept",
+      "text": "get() looks up a key and never crashes. The second value is what you get back if the key is missing.",
+      "example": "stock = {'apple': 3}\nprint(stock.get('apple', 0))\nprint(stock.get('kiwi', 0))"
+    },
+    {
+      "type": "predict",
+      "code": "menu = {'tea': 2}\nprint(menu.get('soup', 'sold out'))",
+      "options": [
+        "sold out",
+        "2",
+        "soup"
+      ],
+      "answer": 0,
+      "hint": "soup isn't in the menu, so get() uses its second value."
+    },
+    {
+      "type": "fill",
+      "code": "points = {'Mia': 12}\n# 0 if the player is new\nprint(points.____('Leo', 0))",
+      "answer": "get",
+      "hint": "It's the lookup that takes a spare value for missing keys."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the price of item, or Not found if it isn't in prices.",
+      "starter": "prices = {'pen': 2, 'book': 9}\nitem = 'lamp'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Not found"
+      },
+      "hint": "Use get() with a spare text, or check with in first."
+    }
+  ]
+}

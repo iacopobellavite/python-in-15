@@ -1,0 +1,57 @@
+{
+  "id": "36-default-values",
+  "title": "Default values",
+  "xp": 10,
+  "skill": "Give parameters a default",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A parameter can have a default value. If you leave it out when you call the function, Python uses the default. Parameters with a default come last.",
+      "example": "def greet(name, word='Hi'):\n    print(word, name)\n\ngreet('Ana')\ngreet('Ben', 'Hello')"
+    },
+    {
+      "type": "predict",
+      "code": "def power(n, p=2):\n    return n ** p\n\nprint(power(3))",
+      "options": [
+        "6",
+        "9",
+        "3"
+      ],
+      "answer": 1,
+      "hint": "p wasn't given, so it takes its default. ** is a power."
+    },
+    {
+      "type": "concept",
+      "text": "You can name the parameters when you call a function. The call is easier to read, and the order no longer matters.",
+      "example": "def box(width, height):\n    return width * height\n\nprint(box(height=2, width=5))"
+    },
+    {
+      "type": "predict",
+      "code": "def tag(text, mark='#'):\n    return mark + text\n\nprint(tag('sun', mark='@'))",
+      "options": [
+        "#sun",
+        "@#sun",
+        "@sun"
+      ],
+      "answer": 2,
+      "hint": "A value you pass replaces the default. The two are never added together."
+    },
+    {
+      "type": "fill",
+      "code": "def bill(price, tip____1):\n    return price + tip\n\nprint(bill(10))  # 11",
+      "answer": "=",
+      "hint": "The same symbol you use to store a value in a variable."
+    },
+    {
+      "type": "write",
+      "prompt": "Define line(char, times=10) that returns char repeated that many times. Call it with only a dash and print the result.",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert line('=', 3) == '===', \"line('=', 3) should return ===\"\nassert line('*') == '**********', 'Without times, line should repeat 10 times'",
+        "expected": "----------"
+      },
+      "hint": "* repeats text. When you call it, pass only '-' and let the default do the rest."
+    }
+  ]
+}

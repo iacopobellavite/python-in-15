@@ -1,0 +1,55 @@
+{
+  "id": "43-project-quiz",
+  "title": "Project: a quiz",
+  "xp": 10,
+  "skill": "Store and check quiz answers",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "New project: a quiz game, built over two lessons. The questions are a list of dictionaries, with q for the question and a for the right answer. Here you'll check the answers.",
+      "example": "questions = [\n    {'q': '2 + 2', 'a': '4'},\n    {'q': 'Capital of Italy', 'a': 'rome'},\n]\nprint(questions[0]['q'])"
+    },
+    {
+      "type": "predict",
+      "code": "questions = [\n    {'q': '2 + 2', 'a': '4'},\n    {'q': 'Capital of Italy', 'a': 'rome'},\n]\nprint(questions[1]['a'])",
+      "options": [
+        "Capital of Italy",
+        "4",
+        "rome"
+      ],
+      "answer": 2,
+      "hint": "Take the second question, then its answer."
+    },
+    {
+      "type": "write",
+      "prompt": "Write is_right(given, answer) that returns True when they match. Ignore capitals: 'Rome' matches 'rome'.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert is_right('Rome', 'rome') is True, \"is_right('Rome', 'rome') should return True\"\nassert is_right('Milan', 'rome') is False, \"is_right('Milan', 'rome') should return False\"\nassert is_right('ROME', 'Rome') is True, 'Ignore capitals on both sides'"
+      },
+      "hint": "Turn both into small letters with lower(), then return the comparison."
+    },
+    {
+      "type": "concept",
+      "text": "strip() removes the spaces at the start and at the end of a text. People often type an extra space, and it shouldn't cost them a point.",
+      "example": "typed = '  Rome '\nprint(typed.strip())\nprint(len(typed), len(typed.strip()))"
+    },
+    {
+      "type": "fill",
+      "code": "typed = ' 4 '\n# remove the extra spaces\nprint(typed.____() == '4')",
+      "answer": "strip",
+      "hint": "The new method from the card you just read."
+    },
+    {
+      "type": "write",
+      "prompt": "Print every question with its number, starting from 1, like: 1. 2 + 2",
+      "starter": "questions = [\n    {'q': '2 + 2', 'a': '4'},\n    {'q': 'Capital of Italy', 'a': 'rome'},\n]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "1. 2 + 2\n2. Capital of Italy"
+      },
+      "hint": "Keep a number that starts at 1 and goes up by one in the loop. An f-string builds the line."
+    }
+  ]
+}

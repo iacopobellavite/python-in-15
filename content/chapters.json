@@ -3,25 +3,45 @@
     "title": "First steps",
     "lessons": [
       "01-print",
+      "16-print-more",
       "02-variables",
+      "17-update-variables",
+      "18-arithmetic",
       "03-types",
-      "04-strings"
+      "04-strings",
+      "19-string-tools",
+      "20-string-index",
+      "21-receipt"
     ]
   },
   {
     "title": "Decisions and loops",
     "lessons": [
       "05-conditions",
+      "22-comparisons",
+      "23-and-or-not",
       "06-loops",
+      "24-loop-text",
+      "25-break-continue",
       "07-lists",
-      "08-lists-2"
+      "08-lists-2",
+      "26-change-lists",
+      "27-challenge-steps"
     ]
   },
   {
     "title": "Dictionaries",
     "lessons": [
       "09-dictionaries",
-      "10-dictionary-loops"
+      "28-dict-safe",
+      "29-dict-update",
+      "10-dictionary-loops",
+      "30-counting",
+      "31-dict-of-lists",
+      "32-list-of-dicts",
+      "33-sorted",
+      "34-nested-loops",
+      "35-challenge-shop"
     ]
   },
   {
@@ -29,14 +49,29 @@
     "lessons": [
       "11-functions",
       "12-parameters",
-      "13-return-values"
+      "13-return-values",
+      "36-default-values",
+      "37-return-several",
+      "38-functions-together",
+      "39-scope",
+      "40-function-lists",
+      "41-read-errors",
+      "42-challenge-trip"
     ]
   },
   {
-    "title": "Final project",
+    "title": "Projects",
     "lessons": [
       "14-project-grades",
-      "15-project-report"
+      "15-project-report",
+      "43-project-quiz",
+      "44-project-quiz-score",
+      "45-project-list",
+      "46-project-basket",
+      "47-project-words",
+      "48-project-top-words",
+      "49-project-budget",
+      "50-final-challenge"
     ]
   }
 ]

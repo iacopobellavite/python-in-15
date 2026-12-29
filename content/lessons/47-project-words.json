@@ -1,0 +1,50 @@
+{
+  "id": "47-project-words",
+  "title": "Project: word counter",
+  "xp": 10,
+  "skill": "Split text into words",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "This project reads a text and tells you about its words. split() cuts a text at the spaces and gives you a list of words.",
+      "example": "text = 'the cat and the dog'\nwords = text.split()\nprint(words)\nprint(len(words))"
+    },
+    {
+      "type": "predict",
+      "code": "print(len('one two  three'.split()))",
+      "options": [
+        "3",
+        "4",
+        "13"
+      ],
+      "answer": 0,
+      "hint": "split() cuts at spaces, and several spaces in a row count as one cut."
+    },
+    {
+      "type": "fill",
+      "code": "words = 'I like tea'.____()\nprint(words[2])  # tea",
+      "answer": "split",
+      "hint": "You need a list of words, starting from one text."
+    },
+    {
+      "type": "write",
+      "prompt": "Write clean(text) that returns the text in small letters, without full stops and commas.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert clean('Hello, World.') == 'hello world', \"clean('Hello, World.') should return hello world\""
+      },
+      "hint": "lower() first, then replace() twice: swap '.' and ',' for nothing at all."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the longest word in the text.",
+      "starter": "text = 'python makes small programs feel good'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "programs"
+      },
+      "hint": "Split the text, then keep the longest word so far while you loop. Compare lengths with len()."
+    }
+  ]
+}

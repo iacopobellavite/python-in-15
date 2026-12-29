@@ -1,0 +1,66 @@
+{
+  "id": "20-string-index",
+  "title": "Picking letters",
+  "xp": 10,
+  "skill": "Pick parts of a text",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Every character has a position, and counting starts at 0. word[0] is the first character and word[1] is the second. word[-1] is the last one.",
+      "example": "word = 'Python'\nprint(word[0])\nprint(word[-1])"
+    },
+    {
+      "type": "predict",
+      "code": "word = 'cloud'\nprint(word[2])",
+      "options": [
+        "l",
+        "o",
+        "u"
+      ],
+      "answer": 1,
+      "hint": "Count from 0: the first letter is position 0, the second is position 1."
+    },
+    {
+      "type": "fill",
+      "code": "word = 'star'\n# the last letter, however long the word is\nprint(word[____])",
+      "answer": "-1",
+      "hint": "Counting from the end uses a negative number."
+    },
+    {
+      "type": "concept",
+      "text": "word[0:3] takes a slice: positions 0, 1 and 2. The last number is left out. To start from the beginning, you can skip the first number: word[:3].",
+      "example": "word = 'Python'\nprint(word[0:2])\nprint(word[:4])"
+    },
+    {
+      "type": "predict",
+      "code": "print('notebook'[0:4])",
+      "options": [
+        "note",
+        "noteb",
+        "not"
+      ],
+      "answer": 0,
+      "hint": "A slice stops just before its last number, so this takes positions 0, 1, 2 and 3."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the initials of this name, joined together: AL",
+      "starter": "first = 'Ada'\nlast = 'Lovelace'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "AL"
+      },
+      "hint": "The first letter of each word is at position 0. Join the two with +."
+    },
+    {
+      "type": "write",
+      "prompt": "Print only the year. Use a slice.",
+      "starter": "date = '2031-05-14'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "2031"
+      },
+      "hint": "The year is the first 4 characters. A slice leaves out its last number."
+    }
+  ]
+}

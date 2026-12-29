@@ -1,19 +1,19 @@
 # Python in 15
 
-A web app that teaches Python to complete beginners in 15 short lessons, one small step at a time. You read a card, guess what some code prints, fill in a blank, then write your own code and run it, all in the browser.
+A web app that teaches Python to complete beginners in 50 short lessons, one small step at a time. You read a card, guess what some code prints, fill in a blank, then write your own code and run it, all in the browser.
 
 **Try it:** [brilliant-2.vercel.app](https://brilliant-2.vercel.app). No account needed.
 
 <p>
-  <img src="docs/path.jpg" width="240" alt="The path: chapters and lessons, with a 5-day streak and 50 XP">
+  <img src="docs/path.jpg" width="240" alt="The path: chapters and lessons, with a 5-day streak and 120 XP">
   <img src="docs/predict.jpg" width="240" alt="A question asking what a short loop prints, answered correctly">
   <img src="docs/write.jpg" width="240" alt="A code editor with a for loop, its output and the message Correct">
 </p>
 
 ## What's in it
 
-- **15 lessons in 5 chapters**, from the first `print()` to a small grade book project: variables, text, conditions, loops, lists, dictionaries and functions.
-- **Four kinds of step:** read a short card, predict the output, fill in the blank, write code. Every answer gets feedback straight away.
+- **50 lessons in 5 chapters**, from the first `print()` to small programs you write yourself: a grade book, a quiz, a shopping list, a word counter and a budget report. Each chapter ends with a challenge that opens the next one.
+- **Four kinds of step:** read a short card, predict the output, fill in the blank, write code. Some exercises give you broken code to fix. Every answer gets feedback straight away.
 - **Explain**, a button that recalls what you need to know without giving the answer.
 - **Review**, a page with the skills you've unlocked.
 - **XP and a daily streak.** Lessons unlock in order.
@@ -24,6 +24,7 @@ A web app that teaches Python to complete beginners in 15 short lessons, one sma
 - **Lessons are data.** Each one is a JSON file in `content/lessons/`, checked against a schema. The schema also keeps the writing short: a card has at most 60 words, a hint at most 40.
 - **Your code is checked by running it**, against the expected output or a few small Python tests.
 - **Progress stays in your browser**, in local storage.
+- **Updates reach open pages.** The app checks `/version`. When a newer build is live, it offers a button to reload, and a short note says what changed.
 
 | Folder | What's there |
 |---|---|

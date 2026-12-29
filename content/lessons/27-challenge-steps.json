@@ -1,0 +1,60 @@
+{
+  "id": "27-challenge-steps",
+  "title": "Challenge: a week of steps",
+  "xp": 10,
+  "skill": "Combine loops, lists and conditions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Chapter challenge: a step counter. You have the steps for each day of a week, and a goal of 8000 a day. Loops, lists and conditions are all you need.",
+      "example": "steps = [4200, 9100, 8000]\nfor s in steps:\n    if s >= 8000:\n        print(s, 'goal!')"
+    },
+    {
+      "type": "predict",
+      "code": "steps = [9000, 3000, 8500]\ngood = 0\nfor s in steps:\n    if s >= 8000:\n        good = good + 1\nprint(good)",
+      "options": [
+        "3",
+        "2",
+        "17500"
+      ],
+      "answer": 1,
+      "hint": "good goes up by one for each day that reaches the goal. It doesn't add up the steps."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the average steps per day.",
+      "starter": "steps = [6000, 9000, 12000, 5000]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "8000.0"
+      },
+      "hint": "The average is the total divided by how many there are. sum() and len() give you both."
+    },
+    {
+      "type": "fill",
+      "code": "best = 0\nfor s in [6000, 12000, 5000]:\n    if s ____ best:\n        best = s\nprint(best)",
+      "answer": ">",
+      "hint": "Replace best only when the new number beats it."
+    },
+    {
+      "type": "write",
+      "prompt": "For each day print the number and goal or short, like: 6000 short",
+      "starter": "steps = [6000, 9000, 8000]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "6000 short\n9000 goal\n8000 goal"
+      },
+      "hint": "One loop with an if and an else. A comma inside print() puts both things on one line."
+    },
+    {
+      "type": "write",
+      "prompt": "A streak: print how many days in a row reach 8000, counting from the first day. Stop at the first miss.",
+      "starter": "steps = [8200, 9100, 8000, 4000, 9900]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "3"
+      },
+      "hint": "Count the good days, and use break as soon as a day is under 8000."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "39-scope",
+  "title": "Inside and outside",
+  "xp": 10,
+  "skill": "Know where a variable lives",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A variable made inside a function lives only there. When the function ends, it's gone. To get its value out, return it.",
+      "example": "def make_tea():\n    cups = 2\n    return cups\n\nprint(make_tea())"
+    },
+    {
+      "type": "predict",
+      "code": "x = 1\n\ndef change():\n    x = 99\n\nchange()\nprint(x)",
+      "options": [
+        "99",
+        "1",
+        "None"
+      ],
+      "answer": 1,
+      "hint": "The x inside the function is a different variable from the x outside."
+    },
+    {
+      "type": "predict",
+      "code": "name = 'Ana'\n\ndef hello():\n    return 'Hi ' + name\n\nprint(hello())",
+      "options": [
+        "Hi name",
+        "Hi ",
+        "Hi Ana"
+      ],
+      "answer": 2,
+      "hint": "A function can read a variable from outside, as long as it doesn't make its own with that name."
+    },
+    {
+      "type": "concept",
+      "text": "Good habit: give a function what it needs through its parameters, and take the result with return. Then you can use it anywhere, and it never changes something by surprise.",
+      "example": "def add_points(score, points):\n    return score + points\n\nscore = 10\nscore = add_points(score, 5)\nprint(score)"
+    },
+    {
+      "type": "fill",
+      "code": "def add_coin(coins):\n    return coins + 1\n\ncoins = 3\ncoins = add_coin(____)\nprint(coins)  # 4",
+      "answer": "coins",
+      "hint": "The function needs to know how many you have now."
+    },
+    {
+      "type": "write",
+      "prompt": "This crashes, because total lives inside the function. Fix it so it prints 30.",
+      "starter": "def add(a, b):\n    total = a + b\n\nadd(10, 20)\nprint(total)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "30"
+      },
+      "hint": "Return total from the function, then store what the call gives back."
+    }
+  ]
+}

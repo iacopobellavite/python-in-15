@@ -1,0 +1,66 @@
+{
+  "id": "23-and-or-not",
+  "title": "And, or, not",
+  "xp": 10,
+  "skill": "Combine conditions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "and is True only when both sides are true. or is True when at least one side is true. not turns True into False, and False into True.",
+      "example": "age = 20\nhas_ticket = True\nif age >= 18 and has_ticket:\n    print('Come in')"
+    },
+    {
+      "type": "predict",
+      "code": "print(3 > 1 and 2 > 5)",
+      "options": [
+        "False",
+        "True",
+        "3"
+      ],
+      "answer": 0,
+      "hint": "Work out each side first. With and, both must be true."
+    },
+    {
+      "type": "predict",
+      "code": "day = 'Sun'\nprint(day == 'Sat' or day == 'Sun')",
+      "options": [
+        "False",
+        "Sun",
+        "True"
+      ],
+      "answer": 2,
+      "hint": "With or, one true side is enough."
+    },
+    {
+      "type": "fill",
+      "code": "raining = False\nif ____ raining:\n    print('Go for a walk')",
+      "answer": "not",
+      "hint": "You want the opposite of raining."
+    },
+    {
+      "type": "concept",
+      "text": "Write a full comparison on each side. day == 'Sat' or 'Sun' looks right but doesn't work: Python reads 'Sun' alone as true. Repeat the variable instead.",
+      "example": "day = 'Mon'\nif day == 'Sat' or day == 'Sun':\n    print('Weekend')\nelse:\n    print('Work day')"
+    },
+    {
+      "type": "write",
+      "prompt": "Print Discount if age is under 18 or over 65. Otherwise, print Full price.",
+      "starter": "age = 70\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Discount"
+      },
+      "hint": "Two comparisons joined by or, with age written on both sides."
+    },
+    {
+      "type": "write",
+      "prompt": "Print OK if temp is between 18 and 24, both included. Otherwise, print Adjust.",
+      "starter": "temp = 24\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "OK"
+      },
+      "hint": "Two things must be true at once: at least 18, and at most 24."
+    }
+  ]
+}

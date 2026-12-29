@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { chapters, getLesson } from "@/content";
 import ReviewBook from "@/components/ReviewBook";
 import TabBar from "@/components/TabBar";
+import UpdateNotice from "@/components/UpdateNotice";
 
 export const metadata: Metadata = { title: "Review · Python in 15" };
 
@@ -17,6 +18,7 @@ export default function ReviewPage() {
   return (
     <>
       <ReviewBook chapters={data} />
+      <UpdateNotice />
       <TabBar />
     </>
   );

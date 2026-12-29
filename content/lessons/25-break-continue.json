@@ -1,0 +1,56 @@
+{
+  "id": "25-break-continue",
+  "title": "Stop or skip",
+  "xp": 10,
+  "skill": "Control a loop",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "break stops a loop at once, even if there are items left. Use it when you've found what you were looking for.",
+      "example": "for n in [4, 9, 12, 3]:\n    if n > 10:\n        print('Found', n)\n        break"
+    },
+    {
+      "type": "predict",
+      "code": "for i in range(5):\n    if i == 2:\n        break\n    print(i)",
+      "options": [
+        "0\n1",
+        "0\n1\n2",
+        "2"
+      ],
+      "answer": 0,
+      "hint": "When i reaches 2, the loop stops before it gets to print."
+    },
+    {
+      "type": "concept",
+      "text": "continue skips the rest of this round and moves on to the next item. The loop itself keeps going.",
+      "example": "for n in [1, -5, 2]:\n    if n < 0:\n        continue\n    print(n)"
+    },
+    {
+      "type": "predict",
+      "code": "for i in range(4):\n    if i == 1:\n        continue\n    print(i)",
+      "options": [
+        "0",
+        "0\n1\n2\n3",
+        "0\n2\n3"
+      ],
+      "answer": 2,
+      "hint": "Only the round where i is 1 is skipped. All the others print."
+    },
+    {
+      "type": "fill",
+      "code": "for name in ['Ana', 'Ben', 'Cy']:\n    if name == 'Ben':\n        print('Found Ben')\n        ____",
+      "answer": "break",
+      "hint": "You've found him, so there's no reason to keep looking."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the first number over 100, and nothing else.",
+      "starter": "nums = [12, 85, 140, 60, 300]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "140"
+      },
+      "hint": "Loop through nums. When one is over 100, print it and stop the loop."
+    }
+  ]
+}

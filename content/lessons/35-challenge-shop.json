@@ -1,0 +1,60 @@
+{
+  "id": "35-challenge-shop",
+  "title": "Challenge: run a shop",
+  "xp": 10,
+  "skill": "Combine dictionaries, lists and loops",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Chapter challenge: you run a small shop. prices holds what things cost, and orders is a list of what people bought. Turn them into answers.",
+      "example": "prices = {'tea': 3, 'cake': 5}\norders = ['tea', 'cake', 'tea']\nprint(prices[orders[0]])"
+    },
+    {
+      "type": "predict",
+      "code": "prices = {'tea': 3, 'cake': 5}\ntotal = 0\nfor o in ['tea', 'cake', 'tea']:\n    total += prices[o]\nprint(total)",
+      "options": [
+        "8",
+        "11",
+        "16"
+      ],
+      "answer": 1,
+      "hint": "For each order, look up its price and add it to the total."
+    },
+    {
+      "type": "write",
+      "prompt": "Count how many of each thing was sold in a dictionary called sold, then print sold.",
+      "starter": "orders = ['tea', 'cake', 'tea', 'juice', 'tea']\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert sold == {'tea': 3, 'cake': 1, 'juice': 1}, 'sold should have 3 tea, 1 cake and 1 juice'"
+      },
+      "hint": "Start from an empty dictionary. For each order, use get() with 0 and add 1."
+    },
+    {
+      "type": "fill",
+      "code": "prices = {'tea': 3}\nsold = {'tea': 4}\nfor item, n in sold.items():\n    print(item, n * prices[____])  # tea 12",
+      "answer": "item",
+      "hint": "Look up the price of the thing the loop is on right now."
+    },
+    {
+      "type": "write",
+      "prompt": "Print what each thing earned, in alphabetical order, like: cake 5",
+      "starter": "prices = {'tea': 3, 'cake': 5, 'juice': 4}\nsold = {'tea': 3, 'cake': 1, 'juice': 2}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "cake 5\njuice 8\ntea 9"
+      },
+      "hint": "Loop over the sorted keys of sold. For each one, multiply its price by its number."
+    },
+    {
+      "type": "write",
+      "prompt": "Some orders aren't on the menu. Add up only the ones that are, then print the total.",
+      "starter": "prices = {'tea': 3, 'cake': 5}\norders = ['tea', 'pizza', 'cake', 'soup', 'tea']\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "11"
+      },
+      "hint": "Check that an order is in prices before adding it, or use get() with 0."
+    }
+  ]
+}

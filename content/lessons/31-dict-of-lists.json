@@ -1,0 +1,56 @@
+{
+  "id": "31-dict-of-lists",
+  "title": "Lists inside dictionaries",
+  "xp": 10,
+  "skill": "Keep a list for each key",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A value can be a whole list. grades['Ana'] gives you that list, and you can use it like any other: append to it, loop over it, or take its length.",
+      "example": "grades = {'Ana': [8, 9]}\ngrades['Ana'].append(10)\nprint(grades['Ana'])"
+    },
+    {
+      "type": "predict",
+      "code": "clubs = {'chess': ['Ana', 'Ben'], 'film': ['Cy']}\nprint(len(clubs['chess']))",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "hint": "First find the list for chess, then count its items."
+    },
+    {
+      "type": "predict",
+      "code": "clubs = {'chess': ['Ana', 'Ben'], 'film': ['Cy']}\nprint(clubs['film'][0])",
+      "options": [
+        "Cy",
+        "Ana",
+        "film"
+      ],
+      "answer": 0,
+      "hint": "Go from left to right: first the list for film, then its item at position 0."
+    },
+    {
+      "type": "concept",
+      "text": "In a loop with .items(), the second variable holds the whole list. So you can use sum() or len() on it for every key.",
+      "example": "spent = {'Mon': [4, 6], 'Tue': [3]}\nfor day, costs in spent.items():\n    print(day, sum(costs))"
+    },
+    {
+      "type": "fill",
+      "code": "teams = {'red': ['Ana']}\nteams['red'].____('Ben')\nprint(teams)",
+      "answer": "append",
+      "hint": "teams['red'] is a list. How do you add to the end of a list?"
+    },
+    {
+      "type": "write",
+      "prompt": "Print each runner and their best (lowest) time, like: Ana 11",
+      "starter": "times = {'Ana': [12, 11, 14], 'Ben': [13, 15]}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana 11\nBen 13"
+      },
+      "hint": "Loop with .items(). min() finds the smallest number in a list, just like max() finds the biggest."
+    }
+  ]
+}

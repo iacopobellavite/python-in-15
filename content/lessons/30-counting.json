@@ -1,0 +1,61 @@
+{
+  "id": "30-counting",
+  "title": "Count things",
+  "xp": 10,
+  "skill": "Count with a dictionary",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A dictionary is great for counting many things at once. For each item, take the count so far, or 0 if it's new, and add 1.",
+      "example": "counts = {}\nfor pet in ['cat', 'dog', 'cat']:\n    counts[pet] = counts.get(pet, 0) + 1\nprint(counts)"
+    },
+    {
+      "type": "predict",
+      "code": "counts = {}\nfor c in 'aab':\n    counts[c] = counts.get(c, 0) + 1\nprint(counts['a'])",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "hint": "The value for 'a' goes up each time the loop meets an a."
+    },
+    {
+      "type": "fill",
+      "code": "votes = ['yes', 'no', 'yes']\ncounts = {}\nfor v in votes:\n    counts[v] = counts.get(v, ____) + 1\nprint(counts)",
+      "answer": "0",
+      "hint": "The first time you meet something, you've seen it no times yet."
+    },
+    {
+      "type": "predict",
+      "code": "counts = {}\nfor w in ['hi', 'yo', 'hi']:\n    counts[w] = counts.get(w, 0) + 1\nprint(len(counts))",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "hint": "len() counts the pairs. How many different words are there?"
+    },
+    {
+      "type": "write",
+      "prompt": "Count each colour in a dictionary called counts, then print counts.",
+      "starter": "colours = ['red', 'blue', 'red', 'red']\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert counts == {'red': 3, 'blue': 1}, 'counts should have 3 red and 1 blue'"
+      },
+      "hint": "Start with an empty dictionary. In the loop, use get() with 0 and add 1."
+    },
+    {
+      "type": "write",
+      "prompt": "This crashes with a KeyError. Fix it so it prints {'a': 2, 'b': 1}.",
+      "starter": "counts = {}\nfor c in 'aba':\n    counts[c] = counts[c] + 1\nprint(counts)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "{'a': 2, 'b': 1}"
+      },
+      "hint": "The first time a letter shows up, it has no count yet. Which lookup accepts a spare value?"
+    }
+  ]
+}

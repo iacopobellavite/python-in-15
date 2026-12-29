@@ -1,0 +1,67 @@
+{
+  "id": "22-comparisons",
+  "title": "True or false",
+  "xp": 10,
+  "skill": "Compare values",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A comparison gives True or False. These two values are called booleans. >= means at least, <= means at most. You can store the answer in a variable and use it later.",
+      "example": "age = 18\nis_adult = age >= 18\nprint(is_adult)"
+    },
+    {
+      "type": "predict",
+      "code": "print(7 <= 7)",
+      "options": [
+        "False",
+        "7",
+        "True"
+      ],
+      "answer": 2,
+      "hint": "<= is true when the first number is smaller or equal."
+    },
+    {
+      "type": "predict",
+      "code": "a = 5\nb = 8\nprint(a > b)",
+      "options": [
+        "True",
+        "False",
+        "5"
+      ],
+      "answer": 1,
+      "hint": "Put the numbers in place of the names, then ask yourself if the sentence is true."
+    },
+    {
+      "type": "concept",
+      "text": "You can compare text too. Python looks at every character, so 'Yes' and 'yes' are different. To ignore capitals, turn the text into small letters first with lower().",
+      "example": "answer = 'YES'\nprint(answer == 'yes')\nprint(answer.lower() == 'yes')"
+    },
+    {
+      "type": "fill",
+      "code": "speed = 50\n# True when speed is not 30\nprint(speed ____ 30)",
+      "answer": "!=",
+      "hint": "It's the opposite of ==, and it starts with an exclamation mark."
+    },
+    {
+      "type": "write",
+      "prompt": "Make a variable can_ride that is True when height is at least 140. Then print it.",
+      "starter": "height = 152\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert can_ride is True, 'can_ride should be True: compare height with 140'",
+        "expected": "True"
+      },
+      "hint": "Store the comparison itself in can_ride. No if needed."
+    },
+    {
+      "type": "write",
+      "prompt": "This crashes. Fix it so it prints Correct.",
+      "starter": "guess = 7\nif guess = 7:\n    print('Correct')\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Correct"
+      },
+      "hint": "One = stores a value. How do you ask if two values are equal?"
+    }
+  ]
+}

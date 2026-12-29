@@ -1,0 +1,61 @@
+{
+  "id": "42-challenge-trip",
+  "title": "Challenge: plan a trip",
+  "xp": 10,
+  "skill": "Design a program with functions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Chapter challenge: work out what a trip costs. You'll write small functions, each with one job, then use them together.",
+      "example": "def nights_cost(nights, price=80):\n    return nights * price\n\nprint(nights_cost(3))"
+    },
+    {
+      "type": "predict",
+      "code": "def fuel(km, per_km=0.5):\n    return km * per_km\n\nprint(fuel(200))",
+      "options": [
+        "100.0",
+        "200",
+        "200.5"
+      ],
+      "answer": 0,
+      "hint": "per_km takes its default. A decimal number in the sum gives a decimal result."
+    },
+    {
+      "type": "write",
+      "prompt": "Write hotel(nights) that returns 80 per night, minus 50 in total if you stay 5 nights or more.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert hotel(2) == 160, 'hotel(2) should return 160'\nassert hotel(5) == 350, 'hotel(5) should return 350'"
+      },
+      "hint": "Work out the cost first. Then use an if to take away 50 for long stays, and return the result."
+    },
+    {
+      "type": "fill",
+      "code": "def hotel(nights):\n    return nights * 80\n\ndef food(nights, per_day=25):\n    return nights * per_day\n\ndef trip(nights):\n    return hotel(nights) + ____(nights)\n\nprint(trip(2))  # 210",
+      "answer": "food",
+      "hint": "One part of the cost is still missing. Which function works it out?"
+    },
+    {
+      "type": "write",
+      "prompt": "Write per_person(total, people) that returns the price each and what's left over, both whole numbers. Then print per_person(500, 3).",
+      "starter": "",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert tuple(per_person(100, 4)) == (25, 0), 'per_person(100, 4) should return 25 and 0'",
+        "expected": "(166, 2)"
+      },
+      "hint": "// gives the whole part and % gives the rest. Return both, separated by a comma."
+    },
+    {
+      "type": "write",
+      "prompt": "Write cheapest(trips) that returns the name of the cheapest trip.",
+      "starter": "trips = {'Rome': 420, 'Lisbon': 380, 'Oslo': 640}\n\n",
+      "check": {
+        "kind": "tests",
+        "tests": "assert cheapest({'Rome': 420, 'Lisbon': 380, 'Oslo': 640}) == 'Lisbon', 'cheapest(trips) should return Lisbon'\nassert cheapest({'Paris': 90, 'Nice': 120}) == 'Paris', 'It should work for any dictionary of trips'"
+      },
+      "hint": "Keep the best name and the lowest price while you loop. Start that price very high, like 1000000, so the first trip beats it."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "32-list-of-dicts",
+  "title": "A table of records",
+  "xp": 10,
+  "skill": "Work with a list of records",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A list of dictionaries works like a table: each dictionary is a row, and its keys are the columns. Much of the data you'll meet looks like this.",
+      "example": "people = [\n    {'name': 'Ana', 'age': 31},\n    {'name': 'Ben', 'age': 27},\n]\nfor p in people:\n    print(p['name'], p['age'])"
+    },
+    {
+      "type": "predict",
+      "code": "rows = [{'city': 'Lyon'}, {'city': 'Milan'}]\nprint(rows[1]['city'])",
+      "options": [
+        "Lyon",
+        "city",
+        "Milan"
+      ],
+      "answer": 2,
+      "hint": "rows[1] is the second dictionary. Then you ask it for its city."
+    },
+    {
+      "type": "fill",
+      "code": "films = [{'title': 'Up', 'year': 2009}]\nfor f in films:\n    print(f[____])  # prints: Up",
+      "answer": "'title'",
+      "hint": "f is one dictionary. Which key holds the film's name? It's text, so it needs quotes."
+    },
+    {
+      "type": "concept",
+      "text": "To filter a table, start with an empty list. Loop through the rows, and append the ones you want.",
+      "example": "homes = [{'rent': 500}, {'rent': 900}]\ncheap = []\nfor h in homes:\n    if h['rent'] < 700:\n        cheap.append(h)\nprint(len(cheap))"
+    },
+    {
+      "type": "write",
+      "prompt": "Print the name of every product that costs under 10, one per line.",
+      "starter": "products = [\n    {'name': 'pen', 'price': 2},\n    {'name': 'bag', 'price': 35},\n    {'name': 'cup', 'price': 8},\n]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "pen\ncup"
+      },
+      "hint": "Loop through products. Each one is a dictionary with a 'name' and a 'price'."
+    },
+    {
+      "type": "write",
+      "prompt": "Add up the rent of all homes, then print the total.",
+      "starter": "homes = [\n    {'city': 'Lyon', 'rent': 600},\n    {'city': 'Milan', 'rent': 900},\n]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "1500"
+      },
+      "hint": "Start a total at 0. In the loop, add the 'rent' of each home."
+    }
+  ]
+}

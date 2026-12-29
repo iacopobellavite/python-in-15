@@ -1,0 +1,66 @@
+{
+  "id": "33-sorted",
+  "title": "Put things in order",
+  "xp": 10,
+  "skill": "Sort without changing the original",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "sorted() gives you a new list in order and leaves the original alone. On a dictionary, it gives the keys in order. Add reverse=True to go from big to small.",
+      "example": "ages = {'Cy': 40, 'Ana': 31}\nfor name in sorted(ages):\n    print(name, ages[name])"
+    },
+    {
+      "type": "predict",
+      "code": "nums = [3, 1, 2]\nb = sorted(nums)\nprint(nums)",
+      "options": [
+        "[3, 1, 2]",
+        "[1, 2, 3]",
+        "[3, 2, 1]"
+      ],
+      "answer": 0,
+      "hint": "sorted() builds a new list. Which of the two lists is printed here?"
+    },
+    {
+      "type": "concept",
+      "text": "To find the key with the biggest value, keep the best one so far while you loop. Compare each value with it, and replace it when you find a better one.",
+      "example": "votes = {'red': 4, 'blue': 9}\nbest = 'red'\nfor c in votes:\n    if votes[c] > votes[best]:\n        best = c\nprint(best)"
+    },
+    {
+      "type": "predict",
+      "code": "d = {'b': 1, 'a': 2}\nprint(sorted(d))",
+      "options": [
+        "[1, 2]",
+        "['b', 'a']",
+        "['a', 'b']"
+      ],
+      "answer": 2,
+      "hint": "On a dictionary, sorted() works with the keys, not with the values."
+    },
+    {
+      "type": "fill",
+      "code": "words = ['pear', 'fig', 'apple']\nfor w in ____(words):\n    print(w)  # apple, fig, pear",
+      "answer": "sorted",
+      "hint": "You need the list in order, straight inside the loop. sort() wouldn't work here, because it gives nothing back."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the names and scores in alphabetical order, like: Ana 9",
+      "starter": "scores = {'Cy': 7, 'Ana': 9, 'Ben': 5}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Ana 9\nBen 5\nCy 7"
+      },
+      "hint": "Loop over the sorted keys, and use each key to look up its score."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the city with the most rain.",
+      "starter": "rain = {'Lyon': 80, 'Milan': 95, 'Rome': 60}\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Milan"
+      },
+      "hint": "Start with best = 'Lyon'. Loop over the cities and replace best when one has more rain."
+    }
+  ]
+}

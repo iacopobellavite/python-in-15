@@ -1,0 +1,56 @@
+{
+  "id": "29-dict-update",
+  "title": "Update and delete",
+  "xp": 10,
+  "skill": "Change what a dictionary holds",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "To change a number that's already there, start from its old value. += is a shortcut: x += 2 means x = x + 2. It works on dictionary values too.",
+      "example": "stock = {'apple': 3}\nstock['apple'] += 2\nprint(stock['apple'])"
+    },
+    {
+      "type": "predict",
+      "code": "bank = {'Ana': 50}\nbank['Ana'] += 25\nbank['Ana'] -= 10\nprint(bank['Ana'])",
+      "options": [
+        "75",
+        "15",
+        "65"
+      ],
+      "answer": 2,
+      "hint": "+= adds to the old value, and -= takes away from it."
+    },
+    {
+      "type": "concept",
+      "text": "del removes a pair from a dictionary: the key and its value both go. The key must be there, or you get a KeyError.",
+      "example": "cart = {'milk': 1, 'eggs': 6}\ndel cart['milk']\nprint(cart)"
+    },
+    {
+      "type": "fill",
+      "code": "team = {'Ana': 1, 'Ben': 2}\n# Ben leaves the team\n____ team['Ben']\nprint(team)",
+      "answer": "del",
+      "hint": "It's a short word that comes before the thing you want to remove."
+    },
+    {
+      "type": "write",
+      "prompt": "You sold 4 apples. Update stock, then print how many are left.",
+      "starter": "stock = {'apple': 10, 'pear': 5}\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert stock == {'apple': 6, 'pear': 5}, 'stock should have 6 apples and 5 pears'",
+        "expected": "6"
+      },
+      "hint": "Use -= on the value of 'apple', then print that value."
+    },
+    {
+      "type": "write",
+      "prompt": "Change Ben's city to Rome, remove Cy, then print the dictionary.",
+      "starter": "cities = {'Ana': 'Lyon', 'Ben': 'Milan', 'Cy': 'Oslo'}\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert cities == {'Ana': 'Lyon', 'Ben': 'Rome'}, 'Only Ana (Lyon) and Ben (Rome) should be left'"
+      },
+      "hint": "Assign a new value to one key, and use del on the other."
+    }
+  ]
+}

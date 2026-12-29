@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Which build a page belongs to: lets an open app notice that a newer one is live (UpdateNotice).
+  env: { NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA ?? "local" },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -1,6 +1,7 @@
-// The ONLY module that touches localStorage: progress, XP and streak.
+// The ONLY module that touches localStorage: progress, XP, streak and the last update note seen.
 
 export const STORAGE_KEY = "brilliant2.progress.v1";
+export const NEWS_KEY = "brilliant2.news.v1";
 
 export type Progress = {
   version: 1;
@@ -109,9 +110,26 @@ export function currentStreak(p: Progress, now: Date = new Date()): number {
   return lastDay === dayKey(now) || lastDay === previousDay(now) ? count : 0;
 }
 
-/** A lesson is unlocked if it's the first one or the previous one is completed. */
+/** Unlocked: the first lesson, one already completed (lessons may be added before it), or one whose previous is completed. */
 export function isUnlocked(orderedIds: string[], lessonId: string, p: Progress): boolean {
   const i = orderedIds.indexOf(lessonId);
   if (i < 0) return false;
-  return i === 0 || !!p.completed[orderedIds[i - 1]];
+  return i === 0 || !!p.completed[lessonId] || !!p.completed[orderedIds[i - 1]];
+}
+
+/** Id of the last update note this person has closed. */
+export function newsSeen(store: KV | null = defaultStore()): string | null {
+  try {
+    return store?.getItem(NEWS_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function markNewsSeen(id: string, store: KV | null = defaultStore()) {
+  try {
+    store?.setItem(NEWS_KEY, id);
+  } catch {
+    // private mode: the note simply shows again
+  }
 }

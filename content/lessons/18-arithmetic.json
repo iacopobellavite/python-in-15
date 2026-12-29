@@ -1,0 +1,66 @@
+{
+  "id": "18-arithmetic",
+  "title": "Doing maths",
+  "xp": 10,
+  "skill": "Calculate with Python",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "+ adds, - subtracts, * multiplies and / divides. / always gives a decimal number, so 10 / 2 is 5.0. Python multiplies and divides first. Parentheses change the order.",
+      "example": "print(2 + 3 * 4)\nprint((2 + 3) * 4)"
+    },
+    {
+      "type": "predict",
+      "code": "print(10 - 2 * 3)",
+      "options": [
+        "24",
+        "6",
+        "4"
+      ],
+      "answer": 2,
+      "hint": "Multiplication comes before subtraction, even when it's written second."
+    },
+    {
+      "type": "concept",
+      "text": "// divides and drops the decimals: 7 // 2 is 3. % gives what's left over: 7 % 2 is 1. ** is a power: 3 ** 2 is 9.",
+      "example": "print(17 // 5)\nprint(17 % 5)"
+    },
+    {
+      "type": "predict",
+      "code": "print(14 % 4)",
+      "options": [
+        "2",
+        "3",
+        "3.5"
+      ],
+      "answer": 0,
+      "hint": "% is what's left over. How many whole times does 4 fit in 14, and what remains?"
+    },
+    {
+      "type": "fill",
+      "code": "# 5 to the power of 2: 25\nprint(5 ____ 2)",
+      "answer": "**",
+      "hint": "A power has its own symbol. It looks like multiplication, doubled."
+    },
+    {
+      "type": "write",
+      "prompt": "Friends split a pizza. Make a variable each with the price per person, then print it.",
+      "starter": "price = 12\nfriends = 3\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('each') == 4, 'each should be price divided by friends'"
+      },
+      "hint": "Divide the price by the number of friends and store the result. Then print the variable."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the full hours, then the minutes left over, with one print(): 3 20",
+      "starter": "minutes = 200\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "3 20"
+      },
+      "hint": "An hour has 60 minutes. // counts the full hours and % gives the rest. A comma puts both on one line."
+    }
+  ]
+}

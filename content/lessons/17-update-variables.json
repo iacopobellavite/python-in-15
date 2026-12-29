@@ -1,0 +1,67 @@
+{
+  "id": "17-update-variables",
+  "title": "Changing variables",
+  "xp": 10,
+  "skill": "Update a variable",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A variable can change. In score = score + 5, Python works out the right side first, then stores the result back in score.",
+      "example": "score = 10\nscore = score + 5\nprint(score)"
+    },
+    {
+      "type": "predict",
+      "code": "coins = 3\ncoins = coins + 2\ncoins = coins - 1\nprint(coins)",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "hint": "Go line by line and keep track of coins after each one."
+    },
+    {
+      "type": "fill",
+      "code": "lives = 3\n# lose one life\nlives = ____ - 1\nprint(lives)",
+      "answer": "lives",
+      "hint": "The new value starts from the old one, so the right side uses the same variable."
+    },
+    {
+      "type": "predict",
+      "code": "a = 2\nb = a\na = 10\nprint(b)",
+      "options": [
+        "10",
+        "a",
+        "2"
+      ],
+      "answer": 2,
+      "hint": "b = a stores the value a has at that moment. Giving a a new value later doesn't touch b."
+    },
+    {
+      "type": "concept",
+      "text": "Names can use letters, numbers and _, but no spaces, and they can't start with a number. Capital letters matter: Age and age are two different variables. Pick names that say what's inside.",
+      "example": "first_name = 'Lea'\nprint(first_name)"
+    },
+    {
+      "type": "write",
+      "prompt": "Add 10 to points, then print it.",
+      "starter": "points = 15\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('points') == 25, 'points should be 25'",
+        "expected": "25"
+      },
+      "hint": "Store points plus 10 back in points. Then print the variable, without quotes."
+    },
+    {
+      "type": "write",
+      "prompt": "This should print 20, but it crashes. Fix it.",
+      "starter": "max_speed = 20\nprint(Max_speed)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "20"
+      },
+      "hint": "Compare the two names letter by letter. Capital letters matter."
+    }
+  ]
+}

@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { News } from "@/content/schema";
 import { isUnlocked, loadProgress, type Progress } from "@/lib/storage";
+import NewsCard from "./NewsCard";
 import PageHeader from "./PageHeader";
 import { ButtonLink, Chip, Eyebrow, ProgressBar } from "./ui";
 
 export type LessonSummary = { id: string; title: string; skill: string };
 export type ChapterSummary = { title: string; lessons: LessonSummary[] };
 
-export default function PathMap({ chapters }: { chapters: ChapterSummary[] }) {
+export default function PathMap({ chapters, news }: { chapters: ChapterSummary[]; news: News }) {
   const [progress, setProgress] = useState<Progress | null>(null);
   useEffect(() => setProgress(loadProgress()), []);
 
@@ -23,6 +25,7 @@ export default function PathMap({ chapters }: { chapters: ChapterSummary[] }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-32">
       <PageHeader title="Python basics" progress={progress} />
+      <NewsCard news={news} />
 
       {progress && (
         <section className="animate-enter flex flex-col gap-4 rounded-sq-lg bg-surface p-5 shadow-card">

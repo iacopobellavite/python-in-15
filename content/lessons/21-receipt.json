@@ -1,0 +1,61 @@
+{
+  "id": "21-receipt",
+  "title": "Challenge: a receipt",
+  "xp": 10,
+  "skill": "Combine numbers and text",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Chapter challenge: a small café receipt. Nothing new here, just variables, maths and f-strings working together. Finish it to open the next chapter.",
+      "example": "item = 'Tea'\nprice = 3\nprint(f'{item}: {price}')"
+    },
+    {
+      "type": "predict",
+      "code": "price = 4\nqty = 2\nprint(f'Total: {price * qty}')",
+      "options": [
+        "Total: price * qty",
+        "Total: 42",
+        "Total: 8"
+      ],
+      "answer": 2,
+      "hint": "Inside the curly braces, Python does the calculation first. Then it puts the result in the text."
+    },
+    {
+      "type": "write",
+      "prompt": "Make a variable total for two coffees and one cake, then print it.",
+      "starter": "coffee = 3\ncake = 5\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('total') == 11, 'total should be two coffees plus one cake'",
+        "expected": "11"
+      },
+      "hint": "Multiply the coffee price by 2, add the cake, and store the result in total."
+    },
+    {
+      "type": "fill",
+      "code": "total = 11\npaid = 20\n# prints: Change: 9\nprint(f'Change: {____ - total}')",
+      "answer": "paid",
+      "hint": "Change is what you gave minus what it cost."
+    },
+    {
+      "type": "write",
+      "prompt": "This should print Total: 11, but it crashes. Fix it.",
+      "starter": "total = 11\nprint('Total: ' + total)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Total: 11"
+      },
+      "hint": "+ can't join text and a number. Convert the number to text first, or use an f-string."
+    },
+    {
+      "type": "write",
+      "prompt": "Print the receipt in 3 lines: the shop name in capitals, 8 dashes, then Total: 11",
+      "starter": "shop = 'luna bar'\ntotal = 11\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "LUNA BAR\n--------\nTotal: 11"
+      },
+      "hint": "Three print() lines: a method for the capitals, * to repeat the dash, and an f-string for the total."
+    }
+  ]
+}

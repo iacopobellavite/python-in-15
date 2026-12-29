@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
-  STORAGE_KEY, completeLesson, currentStreak, emptyProgress, isUnlocked, loadProgress,
+  STORAGE_KEY, completeLesson, currentStreak, emptyProgress, isUnlocked, loadProgress, markNewsSeen, newsSeen,
 } from "@/lib/storage";
 
 function memoryStore() {
@@ -57,5 +57,20 @@ describe("storage", () => {
     expect(isUnlocked(ids, "nope", p)).toBe(false);
     const done = completeLesson("01-print", 10, day("2026-12-20"), store).progress;
     expect(isUnlocked(ids, "02-variables", done)).toBe(true);
+  });
+
+  it("keeps a completed lesson open when new lessons are added before it", () => {
+    const p = completeLesson("02-variables", 10, day("2026-12-20"), store).progress;
+    const ids = ["01-print", "16-print-more", "02-variables", "03-types", "04-strings"];
+    expect(isUnlocked(ids, "02-variables", p)).toBe(true);
+    expect(isUnlocked(ids, "16-print-more", p)).toBe(false);
+    expect(isUnlocked(ids, "04-strings", p)).toBe(false);
+  });
+
+  it("remembers the last update note seen, apart from progress", () => {
+    expect(newsSeen(store)).toBeNull();
+    markNewsSeen("2026-12-29-50-lessons", store);
+    expect(newsSeen(store)).toBe("2026-12-29-50-lessons");
+    expect(loadProgress(store)).toEqual(emptyProgress());
   });
 });

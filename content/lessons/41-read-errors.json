@@ -1,0 +1,66 @@
+{
+  "id": "41-read-errors",
+  "title": "Read the error",
+  "xp": 10,
+  "skill": "Fix common errors",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "An error message is help, not a telling-off. The first word is the kind of error. NameError: Python doesn't know that name. TypeError: you mixed things that don't go together. SyntaxError: the code itself is written wrong.",
+      "example": "print('5' + str(5))\n# '5' + 5 would be a TypeError"
+    },
+    {
+      "type": "predict",
+      "code": "# which error does this give?\nscore = 10\nprint(scor)",
+      "options": [
+        "TypeError",
+        "NameError",
+        "SyntaxError"
+      ],
+      "answer": 1,
+      "hint": "Compare the two names. Does Python know the second one?"
+    },
+    {
+      "type": "concept",
+      "text": "IndexError: that position isn't in the list. KeyError: that key isn't in the dictionary. A list of 3 items has positions 0, 1 and 2, so asking for position 3 goes too far.",
+      "example": "items = ['a', 'b', 'c']\nprint(items[len(items) - 1])"
+    },
+    {
+      "type": "predict",
+      "code": "# which error does this give?\nnums = [1, 2, 3]\nprint(nums[3])",
+      "options": [
+        "IndexError",
+        "KeyError",
+        "NameError"
+      ],
+      "answer": 0,
+      "hint": "nums is a list. How many positions does it have, starting from 0?"
+    },
+    {
+      "type": "fill",
+      "code": "ages = {'Ana': 31}\n# avoid a KeyError: 0 if missing\nprint(ages.get('Ben', ____))",
+      "answer": "0",
+      "hint": "The second value of get() is what you get back when the key is missing."
+    },
+    {
+      "type": "write",
+      "prompt": "Fix the error so it prints the last item.",
+      "starter": "items = ['a', 'b', 'c']\nprint(items[3])\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "c"
+      },
+      "hint": "The last position is one less than the number of items. Counting from the end works too."
+    },
+    {
+      "type": "write",
+      "prompt": "Two mistakes here. Fix them so it prints Total: 7.",
+      "starter": "def show(total)\n    print('Total: ' + total)\n\nshow(7)\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "Total: 7"
+      },
+      "hint": "One is missing at the end of the def line. The other mixes text and a number."
+    }
+  ]
+}

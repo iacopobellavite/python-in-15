@@ -1,0 +1,50 @@
+{
+  "id": "49-project-budget",
+  "title": "Project: your budget",
+  "xp": 10,
+  "skill": "Group and add up records",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Last project: a monthly budget. Each expense is a dictionary, and all of them together make a table. First question: how much goes to each kind of thing?",
+      "example": "expenses = [\n    {'what': 'rent', 'kind': 'home', 'cost': 600},\n    {'what': 'pizza', 'kind': 'food', 'cost': 15},\n]\nfor e in expenses:\n    print(e['kind'], e['cost'])"
+    },
+    {
+      "type": "predict",
+      "code": "expenses = [{'kind': 'food', 'cost': 15}, {'kind': 'food', 'cost': 45}]\ntotals = {}\nfor e in expenses:\n    k = e['kind']\n    totals[k] = totals.get(k, 0) + e['cost']\nprint(totals)",
+      "options": [
+        "{'food': 45}",
+        "{'food': 60}",
+        "{'food': 2}"
+      ],
+      "answer": 1,
+      "hint": "This is the counting pattern, but it adds the cost instead of 1."
+    },
+    {
+      "type": "fill",
+      "code": "e = {'what': 'pizza', 'kind': 'food', 'cost': 15}\ntotals = {}\ntotals['food'] = totals.get('food', 0) + e[____]\nprint(totals)",
+      "answer": "'cost'",
+      "hint": "You're adding up money. Which key of e holds the amount?"
+    },
+    {
+      "type": "write",
+      "prompt": "Write by_kind(expenses) that returns a dictionary with the total cost of each kind.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "_e = [{'what': 'a', 'kind': 'food', 'cost': 5}, {'what': 'b', 'kind': 'fun', 'cost': 8}, {'what': 'c', 'kind': 'food', 'cost': 2}]\nassert by_kind(_e) == {'food': 7, 'fun': 8}, 'Food costs of 5 and 2 should add up to 7, with fun at 8'\nassert by_kind([]) == {}, 'With no expenses, return an empty dictionary'"
+      },
+      "hint": "Start from an empty dictionary. For each expense, add its 'cost' to the total of its 'kind'."
+    },
+    {
+      "type": "write",
+      "prompt": "Print what cost more than 18, one per line, using the 'what' of each expense.",
+      "starter": "expenses = [\n    {'what': 'rent', 'kind': 'home', 'cost': 600},\n    {'what': 'pizza', 'kind': 'food', 'cost': 15},\n    {'what': 'market', 'kind': 'food', 'cost': 45},\n    {'what': 'cinema', 'kind': 'fun', 'cost': 20},\n]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "rent\nmarket\ncinema"
+      },
+      "hint": "Loop through the table. When the 'cost' is over 18, print the 'what'."
+    }
+  ]
+}

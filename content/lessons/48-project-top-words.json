@@ -1,0 +1,50 @@
+{
+  "id": "48-project-top-words",
+  "title": "Project: top words",
+  "xp": 10,
+  "skill": "Find the most common word",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Now find out which words come back most. Count them in a dictionary, then look for the biggest number. You've done both before: this time they work together.",
+      "example": "counts = {}\nfor w in 'to be or not to be'.split():\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)"
+    },
+    {
+      "type": "predict",
+      "code": "counts = {'to': 2, 'be': 2, 'or': 1}\nprint(sum(counts.values()))",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": 2,
+      "hint": ".values() gives all the numbers in the dictionary, without the keys."
+    },
+    {
+      "type": "write",
+      "prompt": "Write count_words(text) that returns a dictionary with how many times each word appears.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert count_words('a b a') == {'a': 2, 'b': 1}, \"count_words('a b a') should return {'a': 2, 'b': 1}\"\nassert count_words('') == {}, 'An empty text has no words'"
+      },
+      "hint": "Split the text, then count with get() and 0. Return the dictionary after the loop."
+    },
+    {
+      "type": "fill",
+      "code": "counts = {'sea': 4, 'sun': 7}\ntop = ''\nfor w in counts:\n    if counts[w] > counts.get(top, 0):\n        top = ____\nprint(top)  # sun",
+      "answer": "w",
+      "hint": "When a word beats the best one so far, it takes its place."
+    },
+    {
+      "type": "write",
+      "prompt": "Print each word that appears more than once, with its count, like: the 3",
+      "starter": "text = 'the cat saw the dog and the dog ran'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "the 3\ndog 2"
+      },
+      "hint": "Count the words first. Then loop with .items() and print only the counts over 1."
+    }
+  ]
+}

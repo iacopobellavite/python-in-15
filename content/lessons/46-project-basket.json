@@ -1,0 +1,50 @@
+{
+  "id": "46-project-basket",
+  "title": "Project: the bill",
+  "xp": 10,
+  "skill": "Work out a bill",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Now the bill. To show money with two decimals, add :.2f inside the curly braces of an f-string. It only changes how the number looks, not the number itself.",
+      "example": "price = 4.5\nprint(f'{price:.2f} euros')\nprint(f'{10 / 3:.2f}')"
+    },
+    {
+      "type": "predict",
+      "code": "total = 7.256\nprint(f'{total:.2f}')",
+      "options": [
+        "7.25",
+        "7.3",
+        "7.26"
+      ],
+      "answer": 2,
+      "hint": "Two decimals, rounded to the nearest."
+    },
+    {
+      "type": "fill",
+      "code": "cost = 12.5\n# prints: 12.50\nprint(f'{cost:____}')",
+      "answer": ".2f",
+      "hint": "It says two decimals: a dot, how many, and the letter f."
+    },
+    {
+      "type": "write",
+      "prompt": "Write bill(shopping, prices) that returns the total cost. Things without a price cost 0.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert bill({'milk': 2, 'eggs': 1}, {'milk': 1.5, 'eggs': 3}) == 6, '2 milk at 1.5 and 1 eggs at 3 should cost 6'\nassert bill({'milk': 1, 'gold': 5}, {'milk': 2}) == 2, 'gold has no price, so it should cost 0'"
+      },
+      "hint": "Loop with .items(). Multiply each number by its price, and use get() with 0 for missing prices."
+    },
+    {
+      "type": "write",
+      "prompt": "Take 10% off if total is over 50, then print it with two decimals, like: To pay: 54.00",
+      "starter": "total = 60\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "To pay: 54.00"
+      },
+      "hint": "Multiply by 0.9 to take 10% off. Then use :.2f in an f-string."
+    }
+  ]
+}

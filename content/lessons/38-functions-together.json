@@ -1,0 +1,61 @@
+{
+  "id": "38-functions-together",
+  "title": "Functions that use functions",
+  "xp": 10,
+  "skill": "Build with small functions",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "A function can call another function. Give each one a single small job, then put them together. Small functions are easier to read, to test and to fix.",
+      "example": "def add_tax(price):\n    return price * 1.2\n\ndef total(price, n):\n    return add_tax(price) * n\n\nprint(total(10, 3))"
+    },
+    {
+      "type": "predict",
+      "code": "def double(n):\n    return n * 2\n\ndef mystery(n):\n    return double(n) + 1\n\nprint(mystery(4))",
+      "options": [
+        "8",
+        "10",
+        "9"
+      ],
+      "answer": 2,
+      "hint": "First work out double(4), then add 1."
+    },
+    {
+      "type": "predict",
+      "code": "def double(n):\n    return n * 2\n\nprint(double(double(3)))",
+      "options": [
+        "6",
+        "12",
+        "9"
+      ],
+      "answer": 1,
+      "hint": "Start from the inside: the inner call gives a number, and the outer call doubles it again."
+    },
+    {
+      "type": "fill",
+      "code": "def is_even(n):\n    return n % 2 == 0\n\ndef describe(n):\n    if ____(n):\n        return 'even'\n    return 'odd'\n\nprint(describe(6))",
+      "answer": "is_even",
+      "hint": "One of these functions already answers the question the if is asking."
+    },
+    {
+      "type": "write",
+      "prompt": "Write initials(first, last) that uses first_letter twice, so initials('ada', 'lovelace') returns AL.",
+      "starter": "def first_letter(word):\n    return word[0].upper()\n\n",
+      "check": {
+        "kind": "tests",
+        "tests": "assert initials('ada', 'lovelace') == 'AL', \"initials('ada', 'lovelace') should return AL\"\nassert initials('mia', 'fox') == 'MF', \"initials('mia', 'fox') should return MF\""
+      },
+      "hint": "Call first_letter on each name and join the two results with +."
+    },
+    {
+      "type": "write",
+      "prompt": "This prints None. Fix it so it prints 25.",
+      "starter": "def square(n):\n    n * n\n\nprint(square(5))\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "25"
+      },
+      "hint": "The function works out the answer, then throws it away. How does a function hand back a value?"
+    }
+  ]
+}

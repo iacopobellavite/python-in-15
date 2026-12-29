@@ -1,0 +1,50 @@
+{
+  "id": "50-final-challenge",
+  "title": "Final challenge: the budget report",
+  "xp": 10,
+  "skill": "Write a whole program",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "This is the last lesson. Put everything together: a table of data, functions with one job each, and a clear report at the end. When this works, you can write your own programs.",
+      "example": "totals = {'home': 600, 'food': 60}\nincome = 1000\nspent = sum(totals.values())\nprint(f'Left: {income - spent}')"
+    },
+    {
+      "type": "predict",
+      "code": "spent = 60\nincome = 240\nprint(f'{spent / income * 100:.0f}%')",
+      "options": [
+        "25%",
+        "0.25%",
+        "25.00%"
+      ],
+      "answer": 0,
+      "hint": "Work out the share, multiply it by 100, and .0f shows it with no decimals."
+    },
+    {
+      "type": "write",
+      "prompt": "Write share(part, whole) that returns the percentage as text with no decimals: share(60, 240) gives 25%. If whole is 0, return 0%.",
+      "starter": "",
+      "check": {
+        "kind": "tests",
+        "tests": "assert share(60, 240) == '25%', 'share(60, 240) should return 25%'\nassert share(5, 0) == '0%', 'share(5, 0) should return 0%'"
+      },
+      "hint": "Check for 0 first, because you can't divide by it. Then use :.0f in an f-string and add the % sign."
+    },
+    {
+      "type": "fill",
+      "code": "totals = {'home': 600, 'food': 60}\nfor kind in ____(totals):\n    print(kind, totals[kind])  # food first",
+      "answer": "sorted",
+      "hint": "The report lists the kinds in alphabetical order."
+    },
+    {
+      "type": "write",
+      "prompt": "Print each kind in alphabetical order with its total, like food: 60. Then print Left: and what remains of income.",
+      "starter": "income = 1000\nexpenses = [\n    {'what': 'rent', 'kind': 'home', 'cost': 600},\n    {'what': 'pizza', 'kind': 'food', 'cost': 15},\n    {'what': 'market', 'kind': 'food', 'cost': 45},\n    {'what': 'cinema', 'kind': 'fun', 'cost': 20},\n]\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "food: 60\nfun: 20\nhome: 600\nLeft: 320"
+      },
+      "hint": "Add up the costs by kind in a dictionary. Loop over its sorted keys. At the end, take the sum of its values away from income."
+    }
+  ]
+}

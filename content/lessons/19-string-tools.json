@@ -1,0 +1,67 @@
+{
+  "id": "19-string-tools",
+  "title": "Text tools",
+  "xp": 10,
+  "skill": "Use string methods",
+  "steps": [
+    {
+      "type": "concept",
+      "text": "Strings come with tools called methods. Write the string, a dot, the method's name and parentheses. upper() gives capitals and lower() gives small letters.",
+      "example": "word = 'hello'\nprint(word.upper())"
+    },
+    {
+      "type": "predict",
+      "code": "print('Hi'.lower() + '!')",
+      "options": [
+        "Hi!",
+        "HI!",
+        "hi!"
+      ],
+      "answer": 2,
+      "hint": "lower() turns every letter into a small one. Then + adds the exclamation mark."
+    },
+    {
+      "type": "concept",
+      "text": "A method never changes the original string. It gives back a new one, so store it in a variable. replace('a', 'o') swaps every a for an o.",
+      "example": "word = 'banana'\nnew = word.replace('a', 'o')\nprint(new)\nprint(word)"
+    },
+    {
+      "type": "predict",
+      "code": "name = 'Ada'\nname.upper()\nprint(name)",
+      "options": [
+        "ADA",
+        "Ada",
+        "ada"
+      ],
+      "answer": 1,
+      "hint": "upper() gives back a new string. Is that new string stored anywhere?"
+    },
+    {
+      "type": "fill",
+      "code": "date = '20-31'\n# prints: 2031\nprint(date.____('-', ''))",
+      "answer": "replace",
+      "hint": "You want to swap the dash for nothing at all. Which method swaps one text for another?"
+    },
+    {
+      "type": "write",
+      "prompt": "Print city in capital letters.",
+      "starter": "city = 'lyon'\n",
+      "check": {
+        "kind": "stdout_equals",
+        "expected": "LYON"
+      },
+      "hint": "Methods go after the variable's name, with a dot and parentheses."
+    },
+    {
+      "type": "write",
+      "prompt": "Make a variable clean, where the _ in name becomes a space. Then print it.",
+      "starter": "name = 'mona_lisa'\n",
+      "check": {
+        "kind": "tests_and_stdout",
+        "tests": "assert globals().get('clean') == 'mona lisa', 'clean should be mona lisa'",
+        "expected": "mona lisa"
+      },
+      "hint": "Swap one character for another, and store the new string in clean. A space is ' '."
+    }
+  ]
+}
