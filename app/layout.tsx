@@ -16,9 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Python in 15",
   description: "Learn Python one small step at a time.",
+  appleWebApp: { title: "Python in 15" },
 };
 
-export const viewport: Viewport = { themeColor: "#faf9f6" };
+// "cover" turns on the safe-area insets the bottom bars already use (iPhone home indicator).
+export const viewport: Viewport = { themeColor: "#faf9f6", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
